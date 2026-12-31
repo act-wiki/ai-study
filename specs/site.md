@@ -225,7 +225,7 @@ AI语义角色令牌：
 - 开发期按需二进制加载：MHR拆出轻量索引`index.json`与逐怪gzip二进制`actors/<id>.bin`，《只狼》预压缩为约1.9MB`.bin`（`application/octet-stream`），避免首屏下载单体并绕开`vitepress preview`对超大JSON的即时Brotli-11压缩阻塞。
 - 在线Web版精选样本构建（`npm run web` / `PUBLIC_RELEASE=1`，全站保持统一工程品牌`AI-Explorer`与全11款游戏目录）：
   - 每款游戏精选保留2–3个高教学价值代表样本（清单维护于`site/scripts/release/publicRelease.ts`的`PUBLIC_RELEASE_CURATION`），控制静态站资源体积：
-    - `MHR`：`em132`（原初/爵银龙）、`em002`（火龙/银火龙）、`em032`（轰龙），同步精剪`origin`与`hit-tracks`；
+    - `MHR`：`em132`（原初/爵银龙）、`em001`（雌火龙/金火龙）、`em032`（轰龙），同步精剪`origin`与`hit-tracks`；
     - `Sekiro`：`710000`（苇名弦一郎）、`506000`（巨型忍者枭）、`510000`（狮子猿），同步精剪`sources`、`think`、`moves`与`actor_roles`；
     - `Hades`：`Hades`、`Theseus`、`Minotaur`及实际引用武器；
     - `Hollow Knight`：`GG_Radiance`、`GG_Grimm_Nightmare`、`GG_Mantis_Lords`；
