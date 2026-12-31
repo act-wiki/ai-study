@@ -1,0 +1,11 @@
+# AI-Explorer robots policy
+# LLMs index: https://act-wiki.github.io/ai-study/llms.txt
+# HFSM.TS AI authoring pack: https://act-wiki.github.io/ai-study/llms-hfsm.txt
+
+User-agent: *
+Allow: /
+Disallow: /ai-study/fixtures/
+Disallow: /ai-study/samples/
+Disallow: /ai-study/downloads/
+
+Sitemap: https://act-wiki.github.io/ai-study/sitemap.xml

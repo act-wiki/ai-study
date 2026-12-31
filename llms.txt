@@ -1,0 +1,42 @@
+# AI-Explorer
+
+> 看懂动作游戏AI，亲手写一个：优秀动作游戏Boss AI原生拆解与轻量状态机语言HFSM.TS。
+> 所有交互浏览器（`/ai-study/games/*/browser`、`/ai-study/games/*/debug`、`/ai-study/hfsm/playground`）为前端SPA可视化工作台；AI分析或代码生成请优先直接读取下方纯净`.md`镜像与`/ai-study/llms-hfsm.txt`。
+
+## Quick Start for AI
+
+- [HFSM.TS 完整单文件写作包（语法 + 6份范例 + API）](https://act-wiki.github.io/ai-study/llms-hfsm.txt): 直接喂给AI用于编写或审查L0–L2 `.hfsm.ts` 状态机
+- [站点概览](https://act-wiki.github.io/ai-study/index.md): 网站定位与核心结构说明
+- [全部AI范例总览](https://act-wiki.github.io/ai-study/games/index.md): 2款完整档 + 9款精简档索引与站内诚实口径
+
+## 完整拆解学习项目（含实机战报与只读Mod）
+
+- [怪物猎人：崛起（Monster Hunter Rise）](https://act-wiki.github.io/ai-study/games/mhr/index.md): 嵌套思考表 FSM（完整6章结构化Markdown镜像）
+- [只狼：影逝二度（Sekiro: Shadows Die Twice）](https://act-wiki.github.io/ai-study/games/sekiro/index.md): Lua Goal栈 · 概率选招与中断（完整6章结构化Markdown镜像）
+
+## 精简学习项目（9款）
+
+- [影之刃零（Phantom Blade Zero）](https://act-wiki.github.io/ai-study/games/pbz/index.md): UE5 StateTree · BT · GAS
+- [鬼武者：剑之道（Onimusha: Way of the Sword）](https://act-wiki.github.io/ai-study/games/onimusha/index.md): RE Engine btable · 行为树
+- [空洞骑士（Hollow Knight）](https://act-wiki.github.io/ai-study/games/hollow-knight/index.md): PlayMaker 多FSM事件流
+- [忍者龙剑传4（NINJA GAIDEN 4）](https://act-wiki.github.io/ai-study/games/ng4/index.md): Behavior · DataSheet 架构
+- [空洞骑士：丝之歌（Hollow Knight: Silksong）](https://act-wiki.github.io/ai-study/games/silksong/index.md): PlayMaker 多FSM · 模板演进
+- [仁王3 Demo（Nioh 3 Demo）](https://act-wiki.github.io/ai-study/games/nioh3-demo/index.md): KTGL 行为树 · Groupthink群战
+- [哈迪斯（Hades）](https://act-wiki.github.io/ai-study/games/hades/index.md): Lua协程 · SJSON数据驱动
+- [控制：共振（CONTROL Resonant）](https://act-wiki.github.io/ai-study/games/control-resonant/index.md): Bonsai 行为树 · 阶段FSM
+- [绝区零（Zenless Zone Zero）](https://act-wiki.github.io/ai-study/games/zzz/index.md): NAP ECS · 多框架 BT/ST
+
+## HFSM.TS 语言与文档
+
+- [HelloWorld 入门](https://act-wiki.github.io/ai-study/hfsm/index.md): 5行发呆跑通第一个状态机
+- [HFSM.TS 进阶教程](https://act-wiki.github.io/ai-study/hfsm/tutorial.md): L1–L2独立原语到哨兵与雄火龙em002实战
+- [HFSM.TS 语法手册](https://act-wiki.github.io/ai-study/hfsm/spec.md): L0–L2速查表、4条公理、5阶段单帧时序与静态检查
+- [API与运行参考](https://act-wiki.github.io/ai-study/hfsm/api.md): `@hfsm/core` 类型签名、静态图提取与`createRunner`
+
+## 项目规范与计划
+
+- [计划表](https://act-wiki.github.io/ai-study/plan.md): 当前进展与版本演进
+- [AI范例规范](https://act-wiki.github.io/ai-study/specs/games.md): 五步顺序、拆包边界与战报调试约束
+- [HFSM.TS实现规则](https://act-wiki.github.io/ai-study/specs/hfsm.md): L0–L2运行时细节与哨兵20帧验收表
+- [节点图规范](https://act-wiki.github.io/ai-study/specs/graph.md): 全站统一正交节点图引擎约束
+- [网站与发布约束](https://act-wiki.github.io/ai-study/specs/site.md): 视觉令牌、顶栏、首页与发布裁剪规则
