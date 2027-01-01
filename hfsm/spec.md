@@ -1,7 +1,7 @@
 > HFSM.TS L0–L2语法速查表、四条核心公理、进阶四件套、严格5阶段执行时序与两级静态检查
 # HFSM.TS语法手册
 
-> [HelloWorld](/ai-study/hfsm/) · [进阶教程](/ai-study/hfsm/tutorial) · 语法手册（当前） · [API与运行参考](/ai-study/hfsm/api)
+> [HelloWorld](/ai-study/hfsm/) · [进阶教程](/ai-study/hfsm/tutorial) · 语法手册（当前） · [API与运行参考](/ai-study/hfsm/api) · [在线IDE](/ai-study/hfsm/playground)
 
 本页把HFSM.TS L0–L2的全部原语、核心公理、进阶四件套与严格5阶段执行时序收在一处，方便写代码时随手查阅。想跟着独立小例子一步步写完哨兵与雄火龙`em002`，可以先看[进阶教程](/ai-study/hfsm/tutorial)；完整工程实现细则与哨兵20帧验收表见[HFSM.TS实现规则](/ai-study/specs/hfsm)。
 

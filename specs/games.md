@@ -73,7 +73,7 @@
 ---
 
 ## 3. 拆包编辑器（配置浏览工作台 `/games/<slug>/browser`）
-参考标杆：`MhrBrowserShell.vue`、`MhrNativeGraphView.vue`、`MhrMovesView.vue`、`SekiroBrowserShell.vue`。
+参考标杆：`MhrBrowserShell.vue`、`views/MhrNativeGraphView.vue`、`views/MhrMovesView.vue`、`SekiroBrowserShell.vue`。
 
 - 空间与深链：外层高度锁定`calc(100dvh - var(--app-chrome-height, 56px))`，无外层双滚，隐藏Footer；主舞台与侧栏统一采用`display: flex; flex-direction: column; min-width: 0; min-height: 0`，内部纵向滚动区必须声明`flex: 1; min-height: 0; overflow-y: auto`，且所有`flex-direction: column`纵向滚动容器的直接子卡片/区块必须固定`flex-shrink: 0`（防止带`overflow: hidden`/`overflow-x: auto`的子卡片被Flexbox纵向压扁裁切）；支持全页拖入本地快照与URL深链`?actor=<id>&tab=<tab>`；兼容`DOCS_BASE=/ai-study/`等子路径部署。加载失败时必须退出载入态并显示明确错误与「重新载入」按钮，严禁永久停留在假载入界面；快速切换对象时用序号守卫防止旧响应倒灌。
 - 统一44px三段单行顶栏：
@@ -133,7 +133,7 @@
 ---
 
 ## 5. 战报回放调试界面规范（`/games/<slug>/debug`）
-参考标杆：`MhrDebugShell.vue`、`MhrDebugTimeline.vue`、`transitionEnding.ts`、`SekiroDebugShell.vue`。以**AI决策过程为主角**、2D距离环与变量信息为辅助佐证；不在网页里重新模拟游戏原生AI，也不复刻3D地形、物理或受击判定箱。
+参考标杆：`MhrDebugShell.vue`、`MhrDebugTimeline.vue`、`services/transitionEnding.ts`、`SekiroDebugShell.vue`。以**AI决策过程为主角**、2D距离环与变量信息为辅助佐证；不在网页里重新模拟游戏原生AI，也不复刻3D地形、物理或受击判定箱。
 
 - **极简44px顶栏与自动匹配**：左段仅保留「打开本地战报」（同时支持全页拖入`.jsonl`）、文件名与自动匹配徽章（自动识别实体/变体并载入拆包图与距离环，版本/怪物不匹配时明确提示），每款完整拆解游戏默认只载入1份精选实机战报（MHR爵银龙`em132`、只狼苇名弦一郎`710000`）并定位首个代表性决策/抢占帧，仅在打开自定义战报后显示「恢复默认」按钮；右段仅留面板开关（如`思考栈`/`决策轨`与`详情`，脚本型可配`代码`）；窄屏与移动端（`≤ 900px`）顶栏与时间轴控制栏自适应折行，首次进入默认收起左右侧栏将全宽留给中心双轨流图与时间轴，点开侧栏时以互斥浮动叠层抽屉展示。
 - **零跳动三栏主体**：

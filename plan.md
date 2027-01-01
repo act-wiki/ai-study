@@ -5,8 +5,7 @@
 
 ## 进行中
 
-- **《影之刃零》与《鬼武者：剑之道》原生工作台升级（已完成）**：两款均已完成结构化行为表与策略树完整解析（《鬼武者：剑之道》全26敌人族 / 500张BTable / 42,554行指令 / 3,572处权重 / 8,346条Action映射；《影之刃零》UE 5.7.4 `SGameAI`全90敌种 / 1,419棵BT / 99.24%节点覆盖 / 43套策略路由 / 20张StateTree / 3,852处权重），工作台已全面升级至对齐MHR/只狼水准的原生5页签工作台（`流图 | 招式 | 距离 | 参数 | 源码`），并更新一页架构拆解与在线版精选样本二进制包，保持精简档定位不升格战报调试台。
-- **网站壳层、在线发布与离线桌面App**：单行三级顶栏 + Apple 100vw全幅幕布、3屏实机短片连续滚动首页、在线Web版精选样本按需二进制构建（`npm run web`）、25.9MB Brotli-9压缩无边框内置WebView2单文件离线桌面包（顶栏内置`56×56`正方形窗口控制，`npm run app`）及配套GitHub Actions构建验证流水线均已打通，全站统一保持`AI-Explorer`工程品牌与全11款游戏目录。
+- **网站壳层、在线发布与离线桌面App**：单行三级顶栏 + Apple 100vw全幅幕布、3屏实机短片连续滚动首页、在线Web版精选样本按需二进制构建（`npm run web`）、28.3MB Brotli-9压缩无边框内置WebView2单文件离线桌面包（最新构建实测`29,704,704`字节，顶栏内置`56×56`正方形窗口控制，`npm run app`）及配套GitHub Actions构建验证流水线均已打通，全站统一保持`AI-Explorer`工程品牌与全11款游戏目录。
 - **AI范例（2款完整档 + 9款精简档）**：
   - MHR与《只狼》均已跑通`拆包界面 → 只读Mod → 实机战报 → 一文滚动叙事 → 战报调试台`完整五步闭环，升级60/84高密度实机WebP定帧滚速逐帧联动，并改为按需/预压缩二进制直出解决`preview`大JSON加载阻塞。
   - 9款精简档动作游戏（[影之刃零](/ai-study/games/pbz/)、[鬼武者：剑之道](/ai-study/games/onimusha/)、[空洞骑士](/ai-study/games/hollow-knight/)、[丝之歌](/ai-study/games/silksong/)、[哈迪斯](/ai-study/games/hades/)、[控制：共振](/ai-study/games/control-resonant/)、[仁王3 Demo](/ai-study/games/nioh3-demo/)、[忍者龙剑传4](/ai-study/games/ng4/)、[绝区零](/ai-study/games/zzz/)）全部完成全量怪物/Boss覆盖、攻击决策层深度展开、全站默认`中文易读 | 原始符号`双语画布升级，并全量统一至`site/app/graph/`通用正交节点绘制框架（`OrthoFlowEdge`多端口对称分流/半圆跳线/在线不截断多行标签 + `OrthoGraphFrame`）：影之刃零全90敌种1,419棵BT与鬼武者全26敌人族500张BTable升级为支持同画布原地展开的独立原生5页签工作台、空洞骑士（全45座神居Boss）与丝之歌（全42场核心Boss）升级纯中文白话出口触发微标签、跨FSM反向输入源直跳与真·正交流图/多FSM正交通信拓扑图（同时保留Unity原生`pos:{x,y}`对照视图）、哈迪斯（全168单位/358武器/250动画）阶段连段/五级选招与Lua协程管线全面接入正交引擎、控制：共振Demo（6阶段FSM + 95 BT + 119 EQS）BT与FSM全面正交化、3款Recon工作台（`nioh3-demo`、`ng4`、`zzz`）61份攻击决策流与宏观架构图全面替换手写网格接入正交引擎，全9款主文均已对齐最新实测数据与工作台深链。
@@ -60,6 +59,8 @@ node games/onimusha/mod/tests/smoke.mjs
 - [x] 完成《影之刃零》（UE 5.7 `SGameAI`）与《鬼武者：剑之道》（RE Engine `TDB`）结构化行为树/行为表解析工具链，并将两作前置至精简档列表首位。
 - [x] 修复全站Markdown表格首列与行内代码强制不换行导致挤压后续列的样式缺陷，将全部9款精简档与`/games/`大厅末尾口径说明统一收归为复用MHR/《只狼》格式的页底Apple小字脚注带（`GameFootnotesBand.vue`），并统一构建发布管线——所有构建模式（`dev` / `check` / `web` / `app`）统一采用`AI-Explorer`工程品牌与全11款游戏目录（`npm run web`按每作精选2–3个代表教学样本以紧凑二进制格式输出，控制静态站点体积）。
 - [x] 落地全站文档与控件一致性收口：抽离共享入口卡片`<GameCtaCard>`统一9款精简档主文格式、标题、`维度 | 说明`基础档案表、`N页签`术语与`→`箭头，新建双主题可检索下拉组件`StudioDropdown.vue`替换各拆包浏览器顶栏原生`<select>`，为MHR与《只狼》流图补齐`中文易读 | 原始符号`切换并新增防回归契约单测（`gameDocsFormat.test.ts`）。
+- [x] 《影之刃零》（UE 5.7.4 `SGameAI`全90敌种 / 1,419棵BT / 99.24%节点覆盖 / 43套策略路由 / 20张StateTree / 3,852处权重）与《鬼武者：剑之道》（全26敌人族 / 500张BTable / 42,554行指令 / 3,572处权重 / 8,346条Action映射）均已完成结构化行为表与策略树完整解析，并升级为对齐MHR/只狼水准的原生5页签工作台（`流图 | 招式 | 距离 | 参数 | 源码`），保持精简档定位不升格战报调试台。
+- [x] 完成全仓深度审计修复：发布与CI脚本加固、按页懒挂载工作台、HFSM内核/沙盒/IDE缺陷清零、图引擎与工作台公共底座收敛及MHR↔只狼调试台对齐、各游戏只读Mod防CTD与`trace/0`格式加固、拆包工具边界校验与`games/UNPACKING.md`实录修复（离线单文件桌面App最新构建为`28.3MB`）。
 - [x] 落地AI-Ready第一层与第三层：构建期自动输出`/llms.txt`、`/llms-hfsm.txt`（单文件HFSM.TS语法+6份可运行范例+API写作包）、全站纯净`.md`镜像（含从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成的6章MHR/只狼拆解镜像）、`robots.txt`（屏蔽`fixtures/`/`samples/`/`downloads/`）、`sitemap.xml`，以及页面`<head>`的`alternate` Markdown发现链接、`canonical`、OpenGraph、SPA `noindex`与`WebSite`/`TechArticle` JSON-LD，同步接入开发期实时中间件与公开发布审计（`aiReady.test.ts`）。
 
 ### V0.8 · 只狼五步闭环、双编辑在线IDE、离线单文件打包与规格重构（2026-12-29）

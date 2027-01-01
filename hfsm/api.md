@@ -520,6 +520,7 @@ interface GraphActorSummary {
         readonly duration?: number;
         readonly instant?: boolean;
         readonly params: Readonly<Record<string, number | boolean | string>>;
+        readonly paramDefs?: Readonly<Record<string, GraphFieldSummary>>;
     }>>;
 }
 ```
@@ -657,6 +658,7 @@ interface TickReport {
 interface ActiveStepTiming {
     readonly kind: 'act' | 'wait';
     readonly act?: string;
+    readonly stepIndex?: number;
     readonly elapsed: number;
     readonly duration?: number;
     readonly remaining?: number;
@@ -689,6 +691,8 @@ interface TransitionEvent {
     readonly to: readonly string[];
     readonly cause: string;
     readonly edgeId?: string;
+    readonly seq?: number;
+    readonly reenteredDepth?: number;
     readonly eval?: EvalRecord;
 }
 ```
@@ -745,6 +749,7 @@ interface StepEvent {
     readonly stepIndex: number;
     readonly kind: 'act' | 'set' | 'wait';
     readonly act?: string;
+    readonly seq?: number;
 }
 ```
 

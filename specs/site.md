@@ -220,11 +220,11 @@ AI语义角色令牌：
 
 ## 4. 工程归口、在线精选发布与离线桌面包
 - 路径兼容：全部图片与站内链接兼容子路径部署（默认外发`DOCS_BASE=/ai-study/`，亦兼容`/ai-explorer/`或根路径`/`），禁止裸绝对路径`href="/..."`；站内顶栏与移动端抽屉的GitHub仓库入口统一索引至公开外发仓库`https://github.com/act-wiki/ai-study`。
-- 脚本与产物归口：站点在线发布构建、外发仓库同步与离线单文件打包脚本统一收归`site/scripts/release/`（与`hfsm.ts/scripts/`、`games/*/parser/scripts/`按包对称，不在仓库根目录另建`scripts/`）；构建与编译产物统一收归根目录`build/`（`build/site/`、`build/tmp/`、`build/rust/`、`build/app/`）。
+- 脚本与产物归口：站点在线发布构建、外发仓库同步与离线单文件打包脚本统一收归`site/scripts/release/`（与`hfsm.ts/scripts/`按包对称，不在仓库根目录另建`scripts/`）；构建与编译产物统一收归根目录`build/`（`build/site/`、`build/tmp/`、`build/rust/`、`build/app/`）。
 - 根目录npm指令精简为5条核心入口：`npm run dev`（本地开发预览）、`npm run check`（全仓typecheck + 单测 + 本地构建）、`npm run web`（在线Web版精选样本构建与产物安全审计，默认`DOCS_BASE=/ai-study/`，同步生成`.nojekyll`与外发仓库`README.md`）、`npm run web:publish`（构建并审计Web产物后增量清理同步至同级`../ai-study`外发Git仓库并完成本地提交，不自动push）、`npm run app`（打包单文件离线桌面应用`build/app/ai-explorer.exe`）；文档生成与本地预览等内部动作不再暴露为顶层杂项脚本。
 - 开发期按需二进制加载：MHR拆出轻量索引`index.json`与逐怪gzip二进制`actors/<id>.bin`，《只狼》预压缩为约1.9MB`.bin`（`application/octet-stream`），避免首屏下载单体并绕开`vitepress preview`对超大JSON的即时Brotli-11压缩阻塞。
 - 在线Web版精选样本构建（`npm run web` / `PUBLIC_RELEASE=1`，全站保持统一工程品牌`AI-Explorer`与全11款游戏目录）：
-  - 每款游戏精选保留2–3个高教学价值代表样本（清单维护于`site/scripts/release/publicRelease.ts`的`PUBLIC_RELEASE_CURATION`），控制静态站资源体积：
+  - 每款游戏精选保留2–3个高教学价值代表样本（清单维护于`site/scripts/release/pruners/curation.ts`的`PUBLIC_RELEASE_CURATION`，由`publicRelease.ts`统一导出），控制静态站资源体积：
     - `MHR`：`em132`（原初/爵银龙）、`em001`（雌火龙/金火龙）、`em032`（轰龙），同步精剪`origin`与`hit-tracks`；
     - `Sekiro`：`710000`（苇名弦一郎）、`506000`（巨型忍者枭）、`510000`（狮子猿），同步精剪`sources`、`think`、`moves`与`actor_roles`；
     - `Hades`：`Hades`、`Theseus`、`Minotaur`及实际引用武器；
@@ -235,18 +235,19 @@ AI语义角色令牌：
     - `影之刃零`：`067_MoTian`（魔渊5策略/93BT）、`054_ZuoShang`（左殇）、`043_Scavenger`（清道夫）、精选角色引用的跨库公共战术子树及`statetrees`；
     - 3款宏观架构分析档（`nioh3-demo`、`ng4`、`zzz`）：保留架构层与规则组，`roster`各保留前3项。
   - 战报与MOD工具：完整拆解游戏各保留1份实机战报（`samples/mhr-em132-live.trace.bin`与`samples/sekiro-710000-live.trace.bin`）及配套只读观测Mod压缩包（`downloads/ai-explorer-mhr-mod.zip`与`downloads/ai-explorer-sekiro-mod.zip`）。
-  - 紧凑二进制封包与产物审计：在线版`fixtures/`与战报统一以压缩混淆二进制`.bin`输出、自有业务与图布局引擎JS统一执行混淆并关闭`sourcemap`，同步输出`.nojekyll`（禁用GitHub Pages Jekyll对`_`前缀chunk与`.md`镜像的干扰）与外发仓库`README.md`；构建末尾自动校验文本与解码后`.bin`包零本机隐私路径残留、外发GitHub仓库链接一致、产物完整且URL前缀一致。
+  - 紧凑二进制封包与产物审计：在线版`fixtures/`与战报统一以压缩混淆二进制`.bin`输出、自有业务与图布局引擎JS统一执行混淆并关闭`sourcemap`（跳过VitePress框架、`*.md.<hash>.js`与`*.md.<hash>.lean.js`文档块及重库），同步输出`.nojekyll`（禁用GitHub Pages Jekyll对`_`前缀chunk与`.md`镜像的干扰）与外发仓库`README.md`；在JS混淆前与构建末尾各执行一次隐私路径审计（覆盖文本、`.css`/`.svg`、解码后`.bin`包及`downloads/*.zip`内文本条目，防止Base64字符串表掩盖泄露），并校验全站残余私有仓库链接、精选`.bin`入口与禁用词条、外发GitHub仓库链接、产物完整且URL前缀一致。
 - AI-Ready与爬虫语义层（`site/scripts/release/aiReady.ts` + `aiReadyStories.ts`，本地`dev`中间件实时响应，`check`/`web`/`app`构建期自动输出）：
   - 站点级AI发现入口：输出`/llms.txt`（按板块列出全11款游戏拆解与HFSM.TS文档的纯净`.md`直链，链接前缀严格对齐`SITE_ORIGIN + DOCS_BASE`）与`/llms-hfsm.txt`（自动汇总`spec.md`核心规则、单帧5阶段顺序、`@hfsm/core` API签名与代表性可运行`.hfsm.ts`范例，供AI单链接直写合法HFSM.TS）。
-  - 全站文档纯净`.md`镜像：为全部公开文档输出剥离Vue壳层与样式噪音的同名`.md`镜像（含聚合后的4份`specs/*.md`、`<GameCtaCard>`工作台入口与页底边界脚注）；对采用`<ClientOnly>`滚动叙事的MHR与《只狼》主文，直接从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成为6章结构化Markdown镜像（`/games/mhr/index.md`、`/games/sekiro/index.md`），避免AI抓到空壳HTML。
+  - 全站文档纯净`.md`镜像：为全部公开文档输出剥离Vue壳层与样式噪音的同名`.md`镜像（含`hfsm/ue5.md`、聚合后的4份`specs/*.md`、`<GameCtaCard>`工作台入口与页底边界脚注）；对采用`<ClientOnly>`滚动叙事的MHR与《只狼》主文，直接从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成为6章结构化Markdown镜像（`/games/mhr/index.md`、`/games/sekiro/index.md`），避免AI抓到空壳HTML。
   - 协议与结构化元信息：自动输出`robots.txt`（放行文档与`/llms*.txt`，屏蔽`/fixtures/`、`/samples/`、`/downloads/`并声明`Sitemap`）与`sitemap.xml`（收录全部规范页面，域名默认按`GITHUB_REPOSITORY_OWNER`或`https://act-wiki.github.io`推导，支持`WEB_SITE_ORIGIN`覆写）；在页面`<head>`注入`<link rel="alternate" type="text/plain" href="...llms.txt">`、对应页的`<link rel="alternate" type="text/markdown">`（SPA拆包浏览器与调试台自动指向所属游戏的拆解`.md`镜像，在线IDE指向`llms-hfsm.txt`并标`noindex, follow`）、`canonical`、OpenGraph及`WebSite`/`TechArticle` JSON-LD；Web发布审计同步校验AI-Ready产物完整且链接前缀与`sitemap.xml`一致。
 - 单文件离线桌面包（`npm run app` → `build/app/ai-explorer.exe`）：
   - 用于本地离线阅读与演示：文本资源及`.bin`快照统一以Brotli-9预压缩（`Content-Encoding: br`，由WebView2 Chromium原生解压，Rust壳零解压依赖）、裁剪无用西里尔/希腊/越南语Inter字体子集并统一WebP封面与适度码率媒体，通过Rust `tao` + `wry`无黑框内置WebView2桌面壳（`site/scripts/release/offline-launcher/`，`#![windows_subsystem = "windows"]`、PE导入表零外部DLL依赖、`build.rs`内嵌多尺寸`app.ico`的PE `RT_GROUP_ICON`/`RT_ICON`资源并同步注入窗口/任务栏图标与站点`favicon.ico`）编译为单文件`.exe`。
   - 原生无边框窗口与桌面安全边界：启用`with_decorations(false)`与Windows`with_undecorated_shadow(true)`（保留Win11原生阴影、圆角与边缘缩放），隐藏系统标题栏并由网站56px单行顶栏直接兼作标题栏（空白区与Logo拖拽区支持原生拖拽、贴边分屏与双击最大化/还原，最右侧贴边追加`56×56`正方形最小化/最大化/关闭三个窗口按钮；普通浏览器访问时不显示）；主WebView导航锁定在本地回环Origin（外部`http/https`链接统一由系统`ShellExecuteW`在默认浏览器安全打开，回环HTTP服务校验`Host`头防DNS重绑定，下载保留WebView2建议文件名并自动防同名覆盖）。
   - 双击直接以独立桌面窗口运行（经`127.0.0.1`随机端口提供含`Range`分片的本地只读服务，关窗即退）；支持`--check-webview2`、`--headless-server`与`--port <N>`冒烟测试，`pack-offline.ts`自动识别Windows MSVC/GNU工具链并支持`--smoke`/`--smoke-only`自动校验PE导入表、PE图标资源与回环HTTP/Range服务。
 - GitHub Actions自动化：
-  - `.github/workflows/docs.yml`：最小化权限（构建Job仅`contents: read`，部署Job授予`pages: write`与`id-token: write`），在`ubuntu-latest`上按仓库名传入`DOCS_BASE=/<repo-name>/`（当前仓为`/ai-explorer/`）执行`npm run web`完成在线版构建与审计；自动探测仓库Pages状态，已启用且为`GitHub Actions`模式时执行Pages上传与部署，未启用或仍为`legacy`模式时以Notice/Warning跳过部署并留存短期构建产物，不阻断CI。
-  - `.github/workflows/build-app.yml`：提供在`windows-latest`上构建Windows单文件桌面包的CI验证流水线，复用Cargo缓存执行`npm run app`（启用`AI_EXPLORER_SMOKE=1`冒烟校验）。
+  - `.github/workflows/docs.yml`：最小化权限（构建Job授予`contents: read`与`pages: read`，部署Job授予`pages: write`与`id-token: write`），配置Job超时；在`ubuntu-latest`上按仓库名传入`DOCS_BASE=/<repo-name>/`执行`npm run web`完成在线版构建与审计；自动探测仓库Pages状态，仅`404`视为未启用并跳过部署，`401`/`403`等异常状态显式报错失败，已启用且为`GitHub Actions`模式时执行部署。
+  - `.github/workflows/tests.yml`：运行`npm run check`、`npm run web`（`DOCS_BASE=/ai-study/`）、`npx tsc --noEmit`与Mod冒烟测试并配置超时。
+  - `.github/workflows/build-app.yml`：提供在`windows-latest`上构建Windows单文件桌面包的CI验证流水线，经`Swatinem/rust-cache@v2`复用Rust缓存，先运行`cargo test --manifest-path site/scripts/release/offline-launcher/Cargo.toml`，再执行`npm run app`（启用`AI_EXPLORER_SMOKE=1`冒烟校验）并配置超时。
 - 验收基线：`npm run check`、`npm run web`（默认`DOCS_BASE=/ai-study/`）与根`npx tsc --noEmit`全过；仅在大改布局或明确要求时做无头Chrome视觉自检。
 
 ---
@@ -271,14 +272,14 @@ AI语义角色令牌：
 | `nav.games.sekiro.links[2]` | `site/.vitepress/theme/navGames.ts` | `网站战报调试` / `1.6.0.0实机苇名弦一郎战报 · 23次实录招式 + Lua流图高亮与权重覆写对照` |
 | `nav.games.lite` | `site/.vitepress/theme/navGames.ts` | 9款中文名 + 纯AI方案副标（固定2列行优先顺序）：`影之刃零`、`鬼武者：剑之道`、`空洞骑士`、`忍者龙剑传4`、`空洞骑士：丝之歌`、`仁王3 Demo`、`哈迪斯`、`控制：共振`、`绝区零` |
 | `nav.hfsm.label` | `site/.vitepress/theme/AppNavBar.vue` | `动手试试` |
-| `nav.hfsm.quick[0]` | `site/.vitepress/theme/AppNavBar.vue` | `HelloWorld` / `从5行发呆起步，3步跑通状态与打断` |
-| `nav.hfsm.quick[1]` | `site/.vitepress/theme/AppNavBar.vue` | `进阶教程` / `逐点吃透L1–L2语法，拼出哨兵与雄火龙` |
-| `nav.hfsm.quick[2]` | `site/.vitepress/theme/AppNavBar.vue` | `在线IDE` / `编辑器与代码并列编辑、实时流程图与断点调试` |
-| `nav.hfsm.deep[0]` | `site/.vitepress/theme/AppNavBar.vue` | `语法手册` / `L0–L2速查表、核心公理与5阶段执行时序` |
-| `nav.hfsm.deep[1]` | `site/.vitepress/theme/AppNavBar.vue` | `API与运行参考` / `角色接口、原语签名、静态图与运行器API` |
-| `nav.hfsm.deep[2]` | `site/.vitepress/theme/AppNavBar.vue` | `UE5实战（占位）` / `远期引擎落地的轻方案思路` |
+| `nav.hfsm.quick[0]` | `site/.vitepress/theme/nav/navData.ts` | `HelloWorld` / `从5行发呆起步，3步跑通状态与打断` |
+| `nav.hfsm.quick[1]` | `site/.vitepress/theme/nav/navData.ts` | `进阶教程` / `逐点吃透L1–L2语法，拼出哨兵与雄火龙` |
+| `nav.hfsm.quick[2]` | `site/.vitepress/theme/nav/navData.ts` | `在线IDE` / `编辑器与代码并列编辑、实时流程图与断点调试` |
+| `nav.hfsm.deep[0]` | `site/.vitepress/theme/nav/navData.ts` | `语法手册` / `L0–L2速查表、核心公理与5阶段执行时序` |
+| `nav.hfsm.deep[1]` | `site/.vitepress/theme/nav/navData.ts` | `API与运行参考` / `角色接口、原语签名、静态图与运行器API` |
+| `nav.hfsm.deep[2]` | `site/.vitepress/theme/nav/navData.ts` | `UE5实战（占位）` / `远期引擎落地的轻方案思路` |
 | `nav.project.label` | `site/.vitepress/theme/AppNavBar.vue` | `项目与维护` |
-| `nav.project.links` | `site/.vitepress/theme/AppNavBar.vue` | `计划表` / `网站约束` / `AI范例约束` / `节点图规范` / `HFSM约束` |
+| `nav.project.links` | `site/.vitepress/theme/nav/navData.ts` | `计划表` / `网站约束` / `AI范例约束` / `节点图规范` / `HFSM约束` |
 | `footer.copyright` | `site/.vitepress/theme/SiteFooter.vue` | `© 2017-2026 设计者笔记 · 原创文稿、图表与HFSM.TS代码保留权利` |
 | `footer.poweredBy` | `site/.vitepress/theme/SiteFooter.vue` | `作者：jskyzero · 喜欢本项目？点个 Follow 吧！`（`点个 Follow`链接至`https://github.com/jskyzero`） |
 | `footer.disclaimer` | `site/.vitepress/theme/SiteFooter.vue` | `非商业教学与研究声明：本站为独立动作游戏AI架构研究与HFSM.TS教学实践项目，非商业运营，与所涉游戏开发商及发行商无任何官方关联或背书。站内引用的商业游戏名称、商标、实机定帧及精选教学配置样本均归各自权利人所有，仅在评论与教学研究最小必要范围内使用；权利人如有异议请通过邮箱jskyzero@outlook.com联系，核实后将第一时间移除对应内容。` |

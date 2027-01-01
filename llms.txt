@@ -32,6 +32,7 @@
 - [HFSM.TS 进阶教程](https://act-wiki.github.io/ai-study/hfsm/tutorial.md): L1–L2独立原语到哨兵与雄火龙em002实战
 - [HFSM.TS 语法手册](https://act-wiki.github.io/ai-study/hfsm/spec.md): L0–L2速查表、4条公理、5阶段单帧时序与静态检查
 - [API与运行参考](https://act-wiki.github.io/ai-study/hfsm/api.md): `@hfsm/core` 类型签名、静态图提取与`createRunner`
+- [UE5实战（占位）](https://act-wiki.github.io/ai-study/hfsm/ue5.md): HFSM.TS未来接入UE5的务实思路与当前阶段留白说明
 
 ## 项目规范与计划
 
