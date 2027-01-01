@@ -151,7 +151,7 @@ AI语义角色令牌：
 
 - 无衬线正文体系：`-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif`。
 - 等宽代码与数值体系：`"SF Mono", "JetBrains Mono", "Cascadia Code", "Sarasa Mono SC", Consolas, monospace`。
-- 字号节律：首页海报主标题`clamp(34px, 4.7vw, 58px)`（字重`760`、字距`-0.04em`）；章节大标题`clamp(28px, 3.6vw, 44px)`（字重`740`、字距`-0.035em`）；阅读正文`15.5px`（行高`1.72–1.75`）；工作台与表格保持高密度可读（`12.5px–13.8px`）。
+- 字号节律：首页海报主标题`clamp(34px, 4.4vw, 50px)`（字重`760`、字距`-0.04em`）；章节大标题`clamp(28px, 3.4vw, 42px)`（字重`740`、字距`-0.035em`）；阅读正文`15.5px`（行高`1.72–1.78`）；工作台与表格保持高密度可读（`12.5px–13.8px`）。
 - 文档表格换行纪律：Markdown表格（`.vpTableWrap > table`）全列允许自然换行，禁止对`td:first-child`或含多标识符/长符号的`td code`硬加`white-space: nowrap`导致首列无限拉宽挤压或裁切后续列；两列键值表首列保持适度最小宽度防中文短标签折断，表格内短标识符优先整词保留、超长符号按需断行，外层保留横向滚动兜底。
 - 视觉不变量：
   1. 语义色相只归内容角色；选中、悬停与焦点只通过中性底板、边框或电蓝指示条表达。
@@ -173,7 +173,7 @@ AI语义角色令牌：
     - 列1 `完整拆解学习项目`（2款：怪物猎人：崛起、只狼：影逝二度）：同一时刻最多展开1款的H3三段子页，展开幕布时自动展开当前路由/记忆项，悬停（`150ms`防抖）或聚焦/点击另一款时平滑切换。
     - 列2 `精简学习项目`（9款，两列行优先固定顺序为`影之刃零 | 鬼武者：剑之道`、`空洞骑士 | 忍者龙剑传4`、`空洞骑士：丝之歌 | 仁王3 Demo`、`哈迪斯 | 控制：共振`、`绝区零`）：仅保留H2单入口，无H3子菜单、不放总览大厅按钮。
   - `动手试试`分两列：`动手试试`（HelloWorld、进阶教程、在线IDE）与`参考与落地`（语法手册、API与运行参考、UE5实战）。
-  - `/plan`与`/specs/*`上下文幕布列出`计划表`、`网站约束`、`AI范例约束`、`节点图规范`、`HFSM约束`；幕布面板限制最大视口高度并支持内部纵向滚动，`≤ 900px`平板窄屏自动收为单列。
+  - `/plan`与`/specs/*`上下文幕布列出`计划表`、`网站约束`、`AI范例约束`、`节点图规范`、`HFSM约束`；幕布面板限制最大视口高度并支持内部纵向滚动，焦点移出幕布与触发栏时自动收起，`≤ 920px`平板窄屏全部幕布分栏（含`动手试试`双列）统一收为单列。
 
 ### 2.2 阅读页与全屏工作台通用纪律
 
@@ -182,8 +182,8 @@ AI语义角色令牌：
 - 全屏工作台（`/games/*/browser`、`/games/*/debug`、`/hfsm/playground`）外层高度统一为`calc(100dvh - var(--app-chrome-height, 56px))`，无外层双滚，隐藏Footer；桌面端顶部工具条压至单行（`≤44px`），有效主画布占视口高度`≥82%`；窄屏与移动端（`≤900px`）顶栏自适应折为紧凑双行（首行保留对象选择器与`目录`/`详情`抽屉开关，次行横向滚动全量视图页签），侧栏默认自动收起把100%宽度留给主舞台，点开侧栏时以浮动抽屉叠层呈现而不挤压主画布至不可读。
 - 通用交互红线：
   - 严禁在状态卡片、层级树或检视面板中放置带`↗`的箭头跳转按钮；层级与视图切换统一通过画布面包屑、双击复合节点或顶部模式切换栏完成。
-  - 顶栏选择器统一复用`site/app/components/StudioDropdown.vue`（或场景专用`PlayMakerScenePicker`）等宽、双主题一致的自绘下拉菜单（附带完整`aria-label`与键盘/搜索支持），禁止在各游戏浏览器与画布顶栏使用原生`<select>`；全部8套游戏拆包画布（含MHR与《只狼》）统一提供`中文易读 | 原始符号`切换开关。
-  - 全部全屏工作台与重依赖（`elkjs`、`@vue-flow/core`、`@babel/parser`等）均经`<ClientOnly>` + `defineAsyncComponent`按需懒加载，普通文档页与首页首屏零重依赖（首页第3屏嵌入的HFSM.TS交互工作台亦仅在滚近第3屏时按需懒加载挂载）。
+  - 顶栏与画布工具条选择器统一复用`site/app/components/StudioDropdown.vue`（或场景专用`PlayMakerScenePicker`）等宽、双主题一致的自绘下拉菜单（附带完整`aria-label`与键盘/搜索支持），禁止在各游戏浏览器、调试台与HFSM流程图画布顶栏使用原生`<select>`；全部8套游戏拆包画布（含MHR与《只狼》）统一提供`中文易读 | 原始符号`切换开关。
+  - 全部全屏工作台与重依赖（`elkjs`、`@vue-flow/core`、`@babel/parser`等）均经`` + `defineAsyncComponent`按需懒加载，普通文档页与首页首屏零重依赖（首页第3屏嵌入的HFSM.TS交互工作台亦仅在滚近第3屏时按需懒加载挂载）。
   - 在线IDE（`/hfsm/playground`）的编辑器+代码双编辑并列、常驻流程图与全位置断点细则见`site/specs/hfsm/ide.md`（网站[HFSM.TS实现规则](/ai-study/specs/hfsm#ide)）。
 
 ### 2.3 页脚 Footer（Apple 多列站点地图）
@@ -198,7 +198,7 @@ AI语义角色令牌：
 
 ### 3.1 第 1 屏：真实战斗短片 + 三拍跳变演变
 
-- 接入同一场MHR原初形态爵银龙（`em132_05`）实机录屏裁剪的5秒开场接敌短片（`site/public/media/hero-mhr-combat.mp4` + 封面`hero-mhr-combat-freeze.webp`）配点状SVG遮罩、电影滤镜与右侧深黑渐变遮罩，不放显式游戏切换按钮（代码保留多场景扩展位）。
+- 接入同一场MHR原初形态爵银龙（`em132_05`）实机录屏裁剪的5秒开场接敌短片（`site/assets/media/hero-mhr-combat.mp4` + 封面`hero-mhr-combat-freeze.webp`）配点状SVG遮罩、电影滤镜与右侧深黑渐变遮罩，不放显式游戏切换按钮（代码保留多场景扩展位）。
 - 左上角胶囊仅展示`怪物猎人：崛起 · 原初形态爵银龙实机`；画面内怪物与猎人标点随播放时间按关键帧插值实时追踪，跳变胶囊紧贴怪物左侧并连线指向右侧整块融合式深色玻璃MHR调试面板（顶部态势栏 + 中部`L0→L4`缩进调度树 + 底部最近转移流），低调诚实标注画面与战报同源。
 - 两次真实AI跳变瞬间（`1.24s` Hook抢占`#15 非战斗 → #14 思考中断 / Garage后`；`2.34s`切入`#4 Ikaku`入战怒吼）视频定格约3.2秒，按顶部进度条连续演出三拍，严禁直接跳到结果：
   1. 变化前（0%–28%）：保持旧思考栈，即将弹栈/切出的节点亮起预警描边与离场标记；
@@ -214,7 +214,7 @@ AI语义角色令牌：
   - `03 支持调试`（右）：`/games/mhr/debug`四类结束溯源与2D距离环联动录屏（`home-p2-debug-demo.mp4` + 封面）；3张卡片的标题序号（`01`/`02`/`03`）在暗/亮双主题下统一使用主强调蓝`var(--accent)`。
 - 第2→3屏：继续向下滚动时外侧两卡随Section 2滚走，居中的`02 整体方案`卡片脱离槽位向下飞滑并展宽，先像素级对齐落位到第3屏槽位后再交叉淡入交接给「亲自动手试试！」正常文档流内的真实HFSM.TS实时演练台（杜绝飞行中空框与演练台错位叠影）；第3屏复用`HelloWorldWidget`独立步骤3模式（`initial-step="interrupt"`、隐藏顶部三步切换标签与底部外链条、隐藏相对步骤2的`+`/`~`差异标记；左侧展示紧凑12行`03-finish-event.hfsm.ts`源码与运行行高亮及单行出刀阈值/斩击时长联动步进器，右侧展示紧凑三态SVG状态图、进度条与倒计时、`目标距离`滑块与`⚡ 触发受击`脉冲按钮，顶部仅留标题与单步/运行中/重置控制，进入视口自动运行并在离屏或手动暂停时停止）；掠过第3屏标题期间同样隐藏防遮字。
 - 渲染、弱网MP4占位与移动端保真红线：不写自说自话的动效提示语；禁止直接给`<video>`叠CSS `filter`/`transform`（防Chromium圆角漏白，统一交独立遮罩层）；跨屏文字切换保持互斥透明度窗口防叠字；桌面宽屏（`>= 960px`）始终启用完整3屏跨屏飞行与实机短片回放（不因系统级`prefers-reduced-motion`误关桌面主舞台）；窄屏（`< 960px`）仅收拢为单列3屏纵向排布，完整保留第1屏实机短片、SVG标点追踪、三拍思考栈演进与阶段切换，以及第2屏3张卡片的内联静音循环短片回放；所有MP4舞台统一内嵌独立WebP高清封面占位层、微光扫掠与轻量角标缓冲环（首屏P1封面高优先级`fetchpriority="high"`，P2三段视频初始`preload="none"`让出首屏带宽，待P1就绪、空闲或用户起滚后再分阶段预载，真实视频出帧后平滑淡出封面层，卡顿超450ms时低调浮现缓冲环，杜绝黑框闪切）；若弱网或严格省电策略暂缓`<video>`起播，第1屏自动以合成时钟驱动标点与三拍思考栈循环演进并在`canplay`/首次交互时无缝接管真实视频帧。
-- 首屏零FOUC、零布局跳变与弱网水合保滚纪律：首页样式统一由主题入口顶层静态直出（禁用组件级多级`@import`瀑布流），顶栏与首页覆盖层`<svg>`显式声明固有宽高属性防止样式未达前膨胀为默认`300×150`块；SSR首屏同时通过纯CSS `@media`立即择一呈现桌面流或`< 960px`静态流（水合后再卸载隐藏分支，杜绝移动端首屏先渲染1440px桌面布局再闪切重排），文档坐标飞行层`<HomeMorphOverlay>`仅在客户端完成真实DOM几何测量（`hasMeasured`）后挂载；主题路由入口在首次水合阶段若无URL Hash且用户已在SSR页面向下滚动，须拦截VitePress初始`router.go()`触发的`window.scrollTo(0, 0)`，杜绝移动端弱网加载完JS后突然跳回顶端；VitePress `shouldPreload`禁止在首页与普通阅读页预加载未使用的重型工作台JS chunk，确保首屏样式与海报瞬间稳定落位。
+- 首屏零FOUC、零布局跳变与弱网水合保滚纪律：首页样式统一由主题入口顶层静态直出（禁用组件级多级`@import`瀑布流），顶栏与首页覆盖层`<svg>`显式声明固有宽高属性防止样式未达前膨胀为默认`300×150`块；SSR首屏同时通过纯CSS `@media`立即择一呈现桌面流或`< 960px`静态流（隐藏分支初始`preload="none"`杜绝双`<video>`并发预请求，水合后再卸载隐藏分支，杜绝移动端首屏先渲染1440px桌面布局再闪切重排），第1屏滚出视口时自动暂停视频与RAF同步循环、滚回即恢复；文档坐标飞行层`<HomeMorphOverlay>`仅在客户端完成真实DOM几何测量（`hasMeasured`）后挂载；主题路由入口在首次水合阶段若无URL Hash且用户已在SSR页面向下滚动，须拦截VitePress初始`router.go()`触发的`window.scrollTo(0, 0)`，杜绝移动端弱网加载完JS后突然跳回顶端；VitePress `shouldPreload`禁止在首页与普通阅读页预加载未使用的重型工作台JS chunk，确保首屏样式与海报瞬间稳定落位。
 
 ---
 
@@ -235,19 +235,19 @@ AI语义角色令牌：
     - `影之刃零`：`067_MoTian`（魔渊5策略/93BT）、`054_ZuoShang`（左殇）、`043_Scavenger`（清道夫）、精选角色引用的跨库公共战术子树及`statetrees`；
     - 3款宏观架构分析档（`nioh3-demo`、`ng4`、`zzz`）：保留架构层与规则组，`roster`各保留前3项。
   - 战报与MOD工具：完整拆解游戏各保留1份实机战报（`samples/mhr-em132-live.trace.bin`与`samples/sekiro-710000-live.trace.bin`）及配套只读观测Mod压缩包（`downloads/ai-explorer-mhr-mod.zip`与`downloads/ai-explorer-sekiro-mod.zip`）。
-  - 紧凑二进制封包与产物审计：在线版`fixtures/`与战报统一以压缩混淆二进制`.bin`输出、自有业务与图布局引擎JS统一执行混淆并关闭`sourcemap`（跳过VitePress框架、`*.md.<hash>.js`与`*.md.<hash>.lean.js`文档块及重库），同步输出`.nojekyll`（禁用GitHub Pages Jekyll对`_`前缀chunk与`.md`镜像的干扰）与外发仓库`README.md`；在JS混淆前与构建末尾各执行一次隐私路径审计（覆盖文本、`.css`/`.svg`、解码后`.bin`包及`downloads/*.zip`内文本条目，防止Base64字符串表掩盖泄露），并校验全站残余私有仓库链接、精选`.bin`入口与禁用词条、外发GitHub仓库链接、产物完整且URL前缀一致。
+  - 紧凑二进制封包与产物审计：在线版`fixtures/`与战报统一以压缩混淆二进制`.bin`输出，自有业务、主题壳层与图布局引擎JS统一执行混淆并关闭`sourcemap`（跳过第三方`vendor-*`、`*.md.<hash>.js`/`lean.js`文档块与全文检索索引；若自有chunk超限须显式告警，禁止静默放行），同步输出`.nojekyll`与外发仓库`README.md`，并对公开版正文与`.md`镜像中指向非精选样本的工作台深链自动降级回该游戏精选默认入口；在JS混淆前先行扫描全部文本/脚本/配置中的私有源仓链接与敏感词条，在构建末尾对全量产物（含`.html`、`.md`、`/llms*.txt`、搜索索引、解码后`.bin`包及`downloads/*.zip`内的`.tsv`与`.dll`二进制字符串）做隐私与禁用词条复核，确保零本机路径与私有信息残留。
 - AI-Ready与爬虫语义层（`site/scripts/release/aiReady.ts` + `aiReadyStories.ts`，本地`dev`中间件实时响应，`check`/`web`/`app`构建期自动输出）：
   - 站点级AI发现入口：输出`/llms.txt`（按板块列出全11款游戏拆解与HFSM.TS文档的纯净`.md`直链，链接前缀严格对齐`SITE_ORIGIN + DOCS_BASE`）与`/llms-hfsm.txt`（自动汇总`spec.md`核心规则、单帧5阶段顺序、`@hfsm/core` API签名与代表性可运行`.hfsm.ts`范例，供AI单链接直写合法HFSM.TS）。
-  - 全站文档纯净`.md`镜像：为全部公开文档输出剥离Vue壳层与样式噪音的同名`.md`镜像（含`hfsm/ue5.md`、聚合后的4份`specs/*.md`、`<GameCtaCard>`工作台入口与页底边界脚注）；对采用`<ClientOnly>`滚动叙事的MHR与《只狼》主文，直接从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成为6章结构化Markdown镜像（`/games/mhr/index.md`、`/games/sekiro/index.md`），避免AI抓到空壳HTML。
+  - 全站文档纯净`.md`镜像：为全部公开文档输出剥离Vue壳层与样式噪音的同名`.md`镜像（含`hfsm/ue5.md`、聚合后的4份`specs/*.md`、`<GameCtaCard>`工作台入口与页底边界脚注）；对采用``滚动叙事的MHR与《只狼》主文，直接从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成为6章结构化Markdown镜像（`/games/mhr/index.md`、`/games/sekiro/index.md`），避免AI抓到空壳HTML。
   - 协议与结构化元信息：自动输出`robots.txt`（放行文档与`/llms*.txt`，屏蔽`/fixtures/`、`/samples/`、`/downloads/`并声明`Sitemap`）与`sitemap.xml`（收录全部规范页面，域名默认按`GITHUB_REPOSITORY_OWNER`或`https://act-wiki.github.io`推导，支持`WEB_SITE_ORIGIN`覆写）；在页面`<head>`注入`<link rel="alternate" type="text/plain" href="...llms.txt">`、对应页的`<link rel="alternate" type="text/markdown">`（SPA拆包浏览器与调试台自动指向所属游戏的拆解`.md`镜像，在线IDE指向`llms-hfsm.txt`并标`noindex, follow`）、`canonical`、OpenGraph及`WebSite`/`TechArticle` JSON-LD；Web发布审计同步校验AI-Ready产物完整且链接前缀与`sitemap.xml`一致。
 - 单文件离线桌面包（`npm run app` → `build/app/ai-explorer.exe`）：
-  - 用于本地离线阅读与演示：文本资源及`.bin`快照统一以Brotli-9预压缩（`Content-Encoding: br`，由WebView2 Chromium原生解压，Rust壳零解压依赖）、裁剪无用西里尔/希腊/越南语Inter字体子集并统一WebP封面与适度码率媒体，通过Rust `tao` + `wry`无黑框内置WebView2桌面壳（`site/scripts/release/offline-launcher/`，`#![windows_subsystem = "windows"]`、PE导入表零外部DLL依赖、`build.rs`内嵌多尺寸`app.ico`的PE `RT_GROUP_ICON`/`RT_ICON`资源并同步注入窗口/任务栏图标与站点`favicon.ico`）编译为单文件`.exe`。
-  - 原生无边框窗口与桌面安全边界：启用`with_decorations(false)`与Windows`with_undecorated_shadow(true)`（保留Win11原生阴影、圆角与边缘缩放），隐藏系统标题栏并由网站56px单行顶栏直接兼作标题栏（空白区与Logo拖拽区支持原生拖拽、贴边分屏与双击最大化/还原，最右侧贴边追加`56×56`正方形最小化/最大化/关闭三个窗口按钮；普通浏览器访问时不显示）；主WebView导航锁定在本地回环Origin（外部`http/https`链接统一由系统`ShellExecuteW`在默认浏览器安全打开，回环HTTP服务校验`Host`头防DNS重绑定，下载保留WebView2建议文件名并自动防同名覆盖）。
+  - 用于本地离线阅读与演示：文本资源及`.bin`快照统一以Brotli-9预压缩（`Content-Encoding: br`，由WebView2 Chromium原生解压，Rust壳零解压依赖）并采用按偏移可随机寻址的轻量流掩码封装（支持真`O(1)` `Range`分片与零解密`HEAD`响应），裁剪无用西里尔/希腊/越南语Inter字体子集并统一WebP封面与适度码率媒体，通过Rust `tao` + `wry`无黑框内置WebView2桌面壳（`site/scripts/release/offline-launcher/`，`#![windows_subsystem = "windows"]`、PE导入表零外部DLL依赖、`build.rs`直接复用站点`favicon.ico`注入多尺寸PE图标资源）编译为单文件`.exe`。
+  - 原生无边框窗口与桌面安全边界：启用`with_decorations(false)`与Windows`with_undecorated_shadow(true)`（保留Win11原生阴影与圆角，并在客户区四周提供无边框缩放命中带），隐藏系统标题栏并由网站56px单行顶栏直接兼作标题栏（空白区与Logo拖拽区均采用`>=5px`位移阈值触发原生拖拽，完整保留贴边分屏与双击最大化/还原；桌面壳下56px顶栏跨缩放倍率恒定置顶固定，最右侧贴边追加`56×56`正方形最小化/最大化/关闭三个窗口按钮；普通浏览器访问时不显示）；启用Windows命名互斥体保证单实例运行并激活已有窗口，优先绑定固定本地回环端口保持Origin稳定以持久化主题等`localStorage`偏好；主WebView导航与新窗口请求统一锁定在单主窗口内（同源`Ctrl`/中键新窗口请求一律转为主窗口内跳转，外部`http/https`/`mailto`链接经严格字符白名单校验后由系统`ShellExecuteW`在默认浏览器安全打开，回环HTTP服务校验`Host`头并附带`CSP`、`X-Frame-Options: DENY`与私有静态缓存头，下载保留建议文件名并自动防同名覆盖）。
   - 双击直接以独立桌面窗口运行（经`127.0.0.1`随机端口提供含`Range`分片的本地只读服务，关窗即退）；支持`--check-webview2`、`--headless-server`与`--port <N>`冒烟测试，`pack-offline.ts`自动识别Windows MSVC/GNU工具链并支持`--smoke`/`--smoke-only`自动校验PE导入表、PE图标资源与回环HTTP/Range服务。
-- GitHub Actions自动化：
-  - `.github/workflows/docs.yml`：最小化权限（构建Job授予`contents: read`与`pages: read`，部署Job授予`pages: write`与`id-token: write`），配置Job超时；在`ubuntu-latest`上按仓库名传入`DOCS_BASE=/<repo-name>/`执行`npm run web`完成在线版构建与审计；自动探测仓库Pages状态，仅`404`视为未启用并跳过部署，`401`/`403`等异常状态显式报错失败，已启用且为`GitHub Actions`模式时执行部署。
-  - `.github/workflows/tests.yml`：运行`npm run check`、`npm run web`（`DOCS_BASE=/ai-study/`）、`npx tsc --noEmit`与Mod冒烟测试并配置超时。
-  - `.github/workflows/build-app.yml`：提供在`windows-latest`上构建Windows单文件桌面包的CI验证流水线，经`Swatinem/rust-cache@v2`复用Rust缓存，先运行`cargo test --manifest-path site/scripts/release/offline-launcher/Cargo.toml`，再执行`npm run app`（启用`AI_EXPLORER_SMOKE=1`冒烟校验）并配置超时。
+- GitHub Actions自动化（与根目录`check`/`web`/`app`三条核心入口对称）：
+  - `.github/workflows/tests.yml`：最小化权限（`contents: read`），在PR与`main`推送上执行`check` Job——运行`npm run check`（已含根`tsc --noEmit`与全仓类型/单测/构建）、`games/*/tools/*.py`语法检查（`py_compile`）与Mod冒烟测试并配置超时。
+  - `.github/workflows/build-web.yml`：最小化权限（`contents: read`），在PR、`main`推送与手动触发时运行`npm run web`（统一使用外发前缀`DOCS_BASE=/ai-study/`完成精选裁剪、混淆与全套安全审计）；不在本仓库执行Pages部署（公开站点独立托管于`act-wiki/ai-study`），仅将构建文件清单与体积统计写入Job Summary，并上传`build/site`产物（保留7天）。
+  - `.github/workflows/build-app.yml`：提供在`windows-latest`上构建Windows单文件桌面包的CI验证流水线，统一设置`CARGO_TARGET_DIR=build/rust`并经`Swatinem/rust-cache@v2`映射到`build/rust`复用缓存，先运行`cargo test --manifest-path site/scripts/release/offline-launcher/Cargo.toml`，再执行`npm run app`（启用`AI_EXPLORER_SMOKE=1`冒烟校验），标签发布任务关闭并发抢占取消以保障Release上传完整。
 - 验收基线：`npm run check`、`npm run web`（默认`DOCS_BASE=/ai-study/`）与根`npx tsc --noEmit`全过；仅在大改布局或明确要求时做无头Chrome视觉自检。
 
 ---
@@ -304,6 +304,8 @@ AI语义角色令牌：
 | `home.p2.cards[0]` | `完整展示AI逻辑` / `原生思考图 · 同画布展开` / `打开拆包AI浏览 →` |
 | `home.p2.cards[1]` | `整体方案` / `局内只读Mod · 实机录战报` / `查看深度拆解与Mod →` |
 | `home.p2.cards[2]` | `支持调试` / `双轨流图 · 四类结束溯源` / `打开战报调试台 →` |
+| `home.p2.footPrimary` / `footSecondary` | `浏览 MHR 拆包流图 →` / `进入战报调试台` |
+| `home.p23.crestKicker` | `02 整体方案 → 亲手编写调试` |
 | `home.p23.crestTitle` / `crestSub` | `展开 HFSM.TS 实时交互舞台` / `12行状态机代码 · 实时状态图与倒计时 · 交互试跑` |
 | `home.p3.eyebrow` / `heading` | `03 · HFSM.TS · 轻量 · 纯文本AI友好 · 可视化 · 能落地` / `看了范例？亲自动手试试！` |
 | `home.p3.sub` | `12行状态机代码配实时状态图与运行倒计时——微调参数、拖动距离或点受击立刻试跑，进全屏IDE体验可视化编辑器与断点调试。` |

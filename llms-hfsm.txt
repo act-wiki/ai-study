@@ -85,7 +85,7 @@ L0–L2只记一条跳转规则：`watch`和`finish`永远跳往同一个`state(
 - 权重抽招`pick`：`pick([[to.A, 70], [to.B, 30, { if: (i, b) => ... }]])`本身就是跳转目标，可直接填进`finish`、`when`、`event.`与`after`。权重支持常量正数或动态lambda；动态权重`<= 0`或`if`为假的候选自动排除，放在`watch`里还会自动剔除本状态自己；全部排除导致总权重`<= 0`时视同本条规则未命中。
 - 状态标签`tags`与`tag.`：在`defineActor`声明`tags: ['霸体', '无敌']`，状态上写`tags: [tag.霸体]`。进入状态自动挂上，离开状态（做完、失败或打断）自动卸下；宿主经`ai.tags`读取，lambda经`self.tags.霸体`读取。
 - 离场收尾`leave`与冷却计时`timer`：`timer(初值)`在黑板里读作普通数字、用普通`set({ 滞空冷却: 6 })`重置，每帧在「做」阶段统一减`dt`并钳制到`>= 0`。`leave`可挂在叶子或复合状态上，仅允许0帧步骤（`set`与`clip(0)`，含各自`{ if }`），无论正常做完、动作失败还是被`watch`打断都会在动作`stop`之后执行。
-- 停留超时`after`：`after(时长, 目标, { if? })`仅允许写在`watch`里，跟踪该状态自进入以来的`elapsed`。支持正数常量或动态lambda；动态时长在进入状态时求值一次并锁定，带`1e-9`容差比较，与`when`/`event.`按书写顺序同等检查。
+- 停留超时`after`：`after(时长, 目标, { if? })`仅允许写在`watch`里，跟踪该状态自进入以来的`elapsed`。支持正数常量或动态lambda；动态时长在进入状态时求值一次并锁定（若动态返回`<= 0`则在随后首次`watch`检查时立即触发超时），带`1e-9`容差比较，与`when`/`event.`按书写顺序同等检查。
 
 ## 6. 严格执行时序与易混场景
 | 场景 | 严格先后顺序 |
@@ -101,7 +101,7 @@ L0–L2只记一条跳转规则：`watch`和`finish`永远跳往同一个`state(
 
 - 首帧不抖动：第1帧先沿默认入口挂齐初始链与`tags`、锁定初始`after`，暂不启动叶子`do`；若首帧就被`watch`抢占，未正式进入的初始状态不执行`leave`。
 - 0帧级联上限：全0帧叶子进入即完成并当场级联`finish`；单帧转移超过默认上限16次直接抛错并附带本帧走过的状态路径。
-- 时长容差与帧模式：时长比较统一带`1e-9`容差，动作做完当帧多出来的`dt`不结转；`timeUnit: 'frame'`要求所有常量时长与`dt`为整数帧。运行器`toTraceJsonl()`导出标准`trace/0` JSONL（含`transition`、`decision`与输入/黑板变量）。
+- 时长容差与帧模式：时长比较统一带`1e-9`容差，动作做完当帧多出来的`dt`不结转；`timeUnit: 'frame'`要求所有常量及动态时长（`after`/`wait`/`for`/`timer`）与`dt`均为整数帧。运行器`toTraceJsonl()`导出标准`trace/0` JSONL（含`transition`、`decision`与输入/黑板变量）。
 
 ## 7. 两级静态检查
 | 检查方 | 时机 | 覆盖范围 |
@@ -735,8 +735,7 @@ export default 雄火龙AI;
 
 ## Part 3. `@hfsm/core` API Reference
 
-# API与运行参考
-本页由`hfsm.ts/scripts/gen-docs.ts`直接从`@hfsm/core`源码提取签名与TSDoc生成，汇总L0–L2角色接口定义、字段/动作构造器、静态图提取（`hfsm-graph/0`）、5阶段单帧运行器`createRunner`与`trace/0`战报导出。日常写AI查阅速查表与执行时序请看[语法手册](/hfsm/spec)，逐点手把手学习请看[进阶教程](/hfsm/tutorial)，完整实现约束见[HFSM.TS实现规则](/specs/hfsm)。
+本页由`hfsm.ts/scripts/gen-docs.ts`直接从`@hfsm/core`源码提取签名与TSDoc生成，汇总L0–L2角色接口定义、字段/动作构造器、静态图提取（`hfsm-graph/0`）、5阶段单帧运行器`createRunner`与`trace/0`战报导出。日常写AI查阅速查表与执行时序请看[语法手册](/ai-study/hfsm/spec)，逐点手把手学习请看[进阶教程](/ai-study/hfsm/tutorial)，完整实现约束见[HFSM.TS实现规则](/ai-study/specs/hfsm)。
 ## 角色接口与字段/动作构造器
 ### `defineActor`
 声明角色与宿主之间的接口（`inputs` / `blackboard` / `events` / `tags` / `actions` / `timeUnit`），
@@ -1260,6 +1259,7 @@ interface TransitionEvent {
     readonly cause: string;
     readonly edgeId?: string;
     readonly seq?: number;
+    readonly entrySeq?: number;
     readonly reenteredDepth?: number;
     readonly eval?: EvalRecord;
 }
@@ -1332,8 +1332,6 @@ interface TraceExportOptions {
 ```
 ---
 ## 接下来去哪
-<div class="nextGoalList">
-- 想亲手在浏览器里写代码、改滑块、点脉冲事件并观察状态机实时跳转与倒计时？打开[在线IDE](/hfsm/playground)。
-- 想对照速查表与严格5阶段时序？回到[语法手册](/hfsm/spec)。
-- 想了解远期接入UE5的思路？查看[UE5实战（占位）](/hfsm/ue5)。
-</div>
+- 想亲手在浏览器里写代码、改滑块、点脉冲事件并观察状态机实时跳转与倒计时？打开[在线IDE](/ai-study/hfsm/playground)。
+- 想对照速查表与严格5阶段时序？回到[语法手册](/ai-study/hfsm/spec)。
+- 想了解远期接入UE5的思路？查看[UE5实战（占位）](/ai-study/hfsm/ue5)。

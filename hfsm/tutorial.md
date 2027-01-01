@@ -21,7 +21,7 @@
 
 在`defineActor`里多写一个`blackboard`并给出默认值，状态里就能用`set(...)`修改它。拖一拖右侧的`目标距离`，亲手看体力如何被自己扣光：
 
-<HfsmInlineDemo demo-id="blackboard-set" compact />
+> （交互微演示：`blackboard-set`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 记住一点：`blackboard`只能通过`set`修改，不能在条件函数里直接写`b.体力 = 0`；写常量值直接`set({ 体力: 100 })`，要基于旧值计算就写成`set((i, b) => ({ ... }))`。
 
@@ -29,7 +29,7 @@
 
 角色的架势或战斗阶段往往只有固定几种取值（比如`稳固`和`虚弱`）。直接写普通字符串容易手滑打错字，用`enumOf`声明后会获得完整类型补全，第一项自动作为默认值：
 
-<HfsmInlineDemo demo-id="enum-of" compact />
+> （交互微演示：`enum-of`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 在TS编辑器里，写`set({ 架势: '虚弱' })`自带补全提示，手滑拼成`set({ 架势: '发虚' })`会当场标红拦下；在沙盒里运行非法枚举值同样会被运行期校验拦住。
 
@@ -50,7 +50,7 @@
 
 动作时长写成`clip(0)`就代表0帧瞬发动作（例如怒吼音效、粒子特效、发个信号）。进状态时，排在前面的`clip(0)`和`set`会一口气全部跑完，直到撞上第一个耗时动作（`clip(>0)`、`loop`或`wait`）才停下来推进时间：
 
-<HfsmInlineDemo demo-id="do-instant" compact />
+> （交互微演示：`do-instant`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 记住一点：`clip(0)`只触发一次启动回调，不停留，所以不允许再给它配`for`时长上限。
 
@@ -58,13 +58,13 @@
 
 不需要为「普通怒吼」和「残血大吼」定义两个动作。无参时直接写`act.怒吼`，需要动态覆盖参数时把它当函数调用，传入`args`即可：
 
-<HfsmInlineDemo demo-id="dynamic-args" compact />
+> （交互微演示：`dynamic-args`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 2.3 给循环动作限时：`for`
 
 `loop()`动作本身没有终点（比如`喘息`）。如果想让角色「原地喘息刚好1秒，喘完立刻把体力回满」，只需给这个动作加上`{ for: 1 }`：
 
-<HfsmInlineDemo demo-id="for-duration" compact />
+> （交互微演示：`for-duration`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 如果喘息中途被外部`watch`打断，后面的`set`不会执行——正好符合「回气被打断就没回满体力」的游戏直觉。
 
@@ -74,7 +74,7 @@
 
 比如「挥完刀后，只有玩家还贴在4米内才停顿观察0.6秒，拉远了就立刻收招」：
 
-<HfsmInlineDemo demo-id="wait-if" compact />
+> （交互微演示：`wait-if`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - `wait`期间角色不播放新动作，但本状态及外层的`watch`照常生效，随时可以被事件或距离变化打断。
 
@@ -82,18 +82,15 @@
 
 招式完整跑完后不一定只回同一个地方。把`finish`写成数组，就能复用`when`按书写顺序做一次分流，把无条件兜底目标写在最后：
 
-<HfsmInlineDemo demo-id="finish-branch" compact />
+> （交互微演示：`finish-branch`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 本节拼装实战（04）
 
 把上面5个小零件拼进同一份文件，就是完整范例`04-blackboard.hfsm.ts`——展开即可直接在本页试跑，或切进[在线IDE打开04-blackboard](/ai-study/hfsm/playground?preset=04-blackboard)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（04-blackboard.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（04-blackboard.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 
@@ -104,13 +101,13 @@
 
 一个状态要么写`do`（自己干活的叶子态），要么写`states: state({ ... })`（管一群子状态的复合态），两者二选一。进入复合态时，会自动顺着每个`state({ ... })`里的第一项一路落到最底层的叶子态（`二连斩 › 第一刀`）：
 
-<HfsmInlineDemo demo-id="nested-basic" compact />
+> （交互微演示：`nested-basic`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 3.2 外层一份`watch`管整套连招
 
 把受击打断写在`二连斩`外层，不管角色正砍到第一刀还是第二刀，只要收到`受击`就会立刻由外层统一接管并切往同层的`to.硬直`：
 
-<HfsmInlineDemo demo-id="nested-watch" compact />
+> （交互微演示：`nested-watch`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 切去`硬直`之后`二连斩`已经退出了，自然不会重复触发，也不需要手动重置子状态。
 
@@ -118,7 +115,7 @@
 
 子状态结束时，如果不写`finish`（或者条件`finish`一条都没命中），就会自动「向上冒泡」，告诉父状态「我这套连招打完了」，由外层父状态的`finish`接手下一步：
 
-<HfsmInlineDemo demo-id="nested-bubble" compact />
+> （交互微演示：`nested-bubble`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 另外留意`to.`的作用域：`第一刀`里的`to.`只能点出同层兄弟`to.第一刀`和`to.第二刀`，绝不可能越级直接跳去外层的`巡逻`或`硬直`。需要跳出盒子时，要么靠冒泡交回父层`finish`，要么交给外层`watch`打断——层级边界永远干净。
 
@@ -126,12 +123,9 @@
 
 把默认入口、外层受击打断和条件冒泡合在一起，就是完整范例`05-nested.hfsm.ts`——展开即可直接在本页试跑，或切进[在线IDE打开05-nested](/ai-study/hfsm/playground?preset=05-nested)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（05-nested.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（05-nested.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 
@@ -211,13 +205,13 @@ const gameAi = createRunner(哨兵AI, {
 
 `pick`本身就是一个跳转目标——凡是能写`to.xxx`的地方（`when`、`event.`、`after`、`finish`）都能直接换成`pick([...])`，不用多造一个空的「抽招中转态」：
 
-<HfsmInlineDemo demo-id="pick-static" compact />
+> （交互微演示：`pick-static`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 5.2 残血动态权重与`{ if }`条件过滤
 
 Boss往往在残血时更激进，或者某些招式要求耐力够才能放。权重位可以直接写函数，第三项还可以加`{ if }`过滤候选：
 
-<HfsmInlineDemo demo-id="pick-dynamic" compact />
+> （交互微演示：`pick-dynamic`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 5.3 全排除安全回退与固定`seed`复现
 
@@ -231,12 +225,9 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 展开试跑完整范例`07-pick.hfsm.ts`，或切进[在线IDE打开07-pick](/ai-study/hfsm/playground?preset=07-pick)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（07-pick.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（07-pick.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 
@@ -247,7 +238,7 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 先在`defineActor`里声明`tags`，解构出`tag`，然后直接挂在需要的状态上：
 
-<HfsmInlineDemo demo-id="tags-basic" compact />
+> （交互微演示：`tags-basic`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 无论正常砍完、动作失败还是被外部强行打断，只要离开`重劈`，这两个标签就会立刻自动卸下，绝无漏清的可能。
 - 嵌套状态里，当前生效标签是「从根到当前叶子」整条激活链上所有`tags`的并集；游戏宿主直接读`ai.tags`就能配合受击盒做霸体或无敌判定。
@@ -256,18 +247,15 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 所有条件函数都悄悄提供了一个可选的第3参`self`，通过`self.tags.<标签名>`可以点号读取当前激活链上的标签。外层`战斗`监听受击时只需写一句`!self.tags.霸体`，根本不用关心里面有多少个子招式带霸体：
 
-<HfsmInlineDemo demo-id="tags-self" compact />
+> （交互微演示：`tags-self`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 本节拼装实战（08）
 
 展开试跑完整范例`08-tags.hfsm.ts`，或切进[在线IDE打开08-tags](/ai-study/hfsm/playground?preset=08-tags)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（08-tags.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（08-tags.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 
@@ -278,13 +266,13 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 在`blackboard`里用`timer(初值)`声明冷却字段，运行器每帧都会自动把它减掉`dt`并钳制在`>= 0`。读它、改它都和普通数字完全一样：
 
-<HfsmInlineDemo demo-id="timer-basic" compact />
+> （交互微演示：`timer-basic`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 7.2 `do`末尾`set`与`leave`的本质区别
 
 把「命中计数+1」和「进4秒冷却」放在一起对比，分别试跑「正常冲完」与「中途点⚡受击打断」，一眼就看懂两者的区别：
 
-<HfsmInlineDemo demo-id="leave-vs-do" compact />
+> （交互微演示：`leave-vs-do`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 记住一条铁律：`leave`是瞬时收尾钩子，只允许放0帧步骤（`set`和`clip(0)`），禁止放耗时动作或`wait`（TS类型和校验器都会帮你拦住）。
 
@@ -292,12 +280,9 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 展开试跑完整范例`09-leave-timer.hfsm.ts`，或切进[在线IDE打开09-leave-timer](/ai-study/hfsm/playground?preset=09-leave-timer)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（09-leave-timer.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（09-leave-timer.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 
@@ -308,13 +293,13 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 `after(时长, 目标)`写在`watch`里，从进入该状态那一刻开始计时，时间一到就按`watch`切往目标（目标同样支持`pick(...)`）：
 
-<HfsmInlineDemo demo-id="after-fixed" compact />
+> （交互微演示：`after-fixed`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 #### 8.2 动态时长（入态锁定）与`{ if }`过滤
 
 时长也可以按状态动态计算，还可以加`{ if }`避免在够不着的距离白喷：
 
-<HfsmInlineDemo demo-id="after-dynamic" compact />
+> （交互微演示：`after-dynamic`，完整可运行语法见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
 
 - 贴心设计：动态时长只在「进入状态的那一刻」算一次并锁定，不会因为停留中途变量来回抖动导致超时反复横跳。
 
@@ -333,12 +318,9 @@ const ai = createRunner(选招AI, { seed: 42 }); // 同种子 + 同输入 = 每�
 
 展开试跑完整范例`10-after.hfsm.ts`，或切进[在线IDE打开10-after](/ai-study/hfsm/playground?preset=10-after)：
 
-<details class="tutorialFullCode">
-<summary>展开嵌入式在线IDE试跑合集（10-after.hfsm.ts）</summary>
+> 展开嵌入式在线IDE试跑合集（10-after.hfsm.ts）
 
 > （交互式在线IDE演练区，完整语法与范例见 [/ai-study/llms-hfsm.txt](/ai-study/llms-hfsm.txt)）
-
-</details>
 
 ---
 

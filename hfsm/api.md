@@ -692,6 +692,7 @@ interface TransitionEvent {
     readonly cause: string;
     readonly edgeId?: string;
     readonly seq?: number;
+    readonly entrySeq?: number;
     readonly reenteredDepth?: number;
     readonly eval?: EvalRecord;
 }

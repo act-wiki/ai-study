@@ -56,7 +56,7 @@ Northlight把`.binbt`、`.binfsm`、`.bineqs`统一序列化成一种极其便�
 全库365个去重Blackboard键承担AI内部通信总线职责，在浏览器[参数页](/ai-study/games/control-resonant/browser?tab=params)可按分类与读写模式（`R`/`W`/`RW`）反查每一棵关联树。按职责可归纳为四类模式：
 
 - 集中冷却计时：主行为树通常在根部或高层Selector挂接单个`CountdownService`，每帧统一递减多个整型冷却键（如`ShootingCooldown`、`StompCooldown`、`BigProjectileCooldown`、`DamageZoneCooldown`），招式分支只需用`DecoratorIntCondition`判零并在出手时经`SetIntKnowledgePropertyDecorator`重填，避免叶子节点各自维护计时器。
-- 跨敌种机制开关：护甲、部位破坏与精锐绝招都以布尔/计时键驱动行为树分流。例如希斯隐士（[`bt_hermit`](/ai-study/games/control-resonant/browser?actor=bt_hermit&tab=bt)，375对象）以`ArmorWasDestroyed`标记破甲后的战术切换；希斯追猎者·精锐（[`bt_pursuer_mini_boss`](/ai-study/games/control-resonant/browser?actor=bt_pursuer_mini_boss&tab=bt)，633对象）用`BladestormCooldown`/`BladestormActive`/`BladestormDuration`驱动并行突进与`HitService("slash")`；希斯运输者·精锐（[`bt_blob_miniboss`](/ai-study/games/control-resonant/browser?actor=bt_blob_miniboss&tab=bt)，1022对象）则借`WeakSpotDestroyed`与`NumberOfMiniBlobs`控制破防与召唤上限。
+- 跨敌种机制开关：护甲、部位破坏与精锐绝招都以布尔/计时键驱动行为树分流。例如希斯隐士（[`bt_hermit`](/ai-study/games/control-resonant/browser)，375对象）以`ArmorWasDestroyed`标记破甲后的战术切换；希斯追猎者·精锐（[`bt_pursuer_mini_boss`](/ai-study/games/control-resonant/browser)，633对象）用`BladestormCooldown`/`BladestormActive`/`BladestormDuration`驱动并行突进与`HitService("slash")`；希斯运输者·精锐（[`bt_blob_miniboss`](/ai-study/games/control-resonant/browser)，1022对象）则借`WeakSpotDestroyed`与`NumberOfMiniBlobs`控制破防与召唤上限。
 - 群体节奏令牌：常规敌兵普遍挂载`TicketUserDecorator`申请`melee`、`shoot_heavy`、`shoot_fodder`、`leap`等战斗令牌，从系统层限制同屏多怪同时发起高频强袭。
 - 目标感知代理：`PrimaryTarget.Distance`、`PrimaryTarget.AimPosition`、`PrimaryTarget.HasLoF`、`PrimaryTarget.LastGroundPosition`、`PrimaryTarget.NormalizedDirectionTo`等点号路径直接读取感知组件，供BT装饰器、Aim服务与EQS共用。
 
@@ -64,8 +64,8 @@ Northlight把`.binbt`、`.binfsm`、`.bineqs`统一序列化成一种极其便�
 
 补充拆包已完成Demo内全部119份`.bineqs`的对象树递归解码（100%覆盖，`undecodedEqsPaths = []`），在浏览器[距离页](/ai-study/games/control-resonant/browser?actor=eq_stuck_teleport&tab=distance)可逐项查看2D采样环预览、锚点黑板键与过滤评分管线。按顶层生成方式统计，119份查询清晰落入三类管线：
 
-- 2D地面网格采样（71份，`EQSDynamicGridGeneratorNode`）：以目标或自身为中心展开水平采样点阵（如`eq_brute_melee_position`为半径4m/步长1m、`eq_artillery_reposition`为35m/2m、`eq_stuck_teleport`为40m/2.5m）；部分复杂查询会串联双层2D网格（如[`eq_ranger_follow_gravity_anomaly`](/ai-study/games/control-resonant/browser?actor=eq_ranger_follow_gravity_anomaly&tab=distance)先以65m/4m粗采样再叠0.5次级网格）。
-- 3D空中体积采样（27份，`EQSDynamic3DGridGeneratorNode`）：专供飞行与悬停单位配合Mercuna 3D导航使用（如[`eq_unstuck_flying_enemies`](/ai-study/games/control-resonant/browser?actor=eq_unstuck_flying_enemies&tab=distance)半径30m/步长4m、[`eq_seekers_circle_target`](/ai-study/games/control-resonant/browser?actor=eq_seekers_circle_target&tab=distance)、[`eq_drifter_reposition`](/ai-study/games/control-resonant/browser?actor=eq_drifter_reposition&tab=distance)）。
+- 2D地面网格采样（71份，`EQSDynamicGridGeneratorNode`）：以目标或自身为中心展开水平采样点阵（如`eq_brute_melee_position`为半径4m/步长1m、`eq_artillery_reposition`为35m/2m、`eq_stuck_teleport`为40m/2.5m）；部分复杂查询会串联双层2D网格（如[`eq_ranger_follow_gravity_anomaly`](/ai-study/games/control-resonant/browser)先以65m/4m粗采样再叠0.5次级网格）。
+- 3D空中体积采样（27份，`EQSDynamic3DGridGeneratorNode`）：专供飞行与悬停单位配合Mercuna 3D导航使用（如[`eq_unstuck_flying_enemies`](/ai-study/games/control-resonant/browser)半径30m/步长4m、[`eq_seekers_circle_target`](/ai-study/games/control-resonant/browser)、[`eq_drifter_reposition`](/ai-study/games/control-resonant/browser)）。
 - 无网格直评分（21份，`EQSRootNode → EQSScoreNode`）：用于遭遇战刷怪点筛选（如`eq_artillery_spawn`、`eq_generic_fast_melee_ground_spawn`），直接对外部传入候选点执行安全区、预约间隔、高程与反重力法向过滤。
 
 全量119份文件共挂载916次`EQSTask`实例，最高频的空间约束依次是：欧氏距离裁剪/偏好（116份，其中线性裁剪99份、偏好距离81份、随机距离45份）、导航区修饰`EQSNavMeshModifierTask`（111份）、远离队友已预约点`EQSKeepDistanceFromReservedPositionsTask`（89份）、夹角评分`EQSAngleCompareTask`（66份）、高程差`EQSElevationTask`（54份）、遭遇战边界`EQSInEncounterAreaTask`（48份）、视线检测`EQSLineOfSightTask`/`EQSLosTask`（各40份）、绝对高度`EQSHeightTask`（15份）、危险区规避`EQSHazardFieldTask`（13份）与镜头点积盲区测试`EQSDotCompareTask`（10份）。
@@ -73,11 +73,11 @@ Northlight把`.binbt`、`.binfsm`、`.bineqs`统一序列化成一种极其便�
 | 空间场景家族 | 代表性 EQS 资产（直达距离页） | 网格与锚点实测 | 关键评分与过滤机制 |
 | --- | --- | --- | --- |
 | 镜头盲区脱困 | [`eq_stuck_teleport`](/ai-study/games/control-resonant/browser?actor=eq_stuck_teleport&tab=distance)（52对象） | 2D网格 `40m / 2.5m` · `PrimaryTarget.LastGroundPosition` | `camera dot compare task`（参数`-1`，读`CameraPosition`/`CameraDirection`）优先玩家背后盲区；叠加45°夹角、距镜头7m与7.1–15m裁剪、4m避预约点、避危险区与`los` |
-| 近战包抄与贴身 | [`eq_brute_surround_target_ground`](/ai-study/games/control-resonant/browser?actor=eq_brute_surround_target_ground&tab=distance)（43对象）<br>[`eq_brute_melee_position`](/ai-study/games/control-resonant/browser?actor=eq_brute_melee_position&tab=distance)（39对象） | 2D网格 `12m / 2m` 与 `4m / 1m` · `PrimaryTarget.LastGroundPosition` | 围攻圈剔除4m内过近点并偏好8m环带、裁剪120°/优选60°扇区；贴身位缩至4m网格与80°裁剪；两者均强制与队友预约点保持3m间隔防叠人 |
-| 远程炮击与狙击 | [`eq_artillery_reposition`](/ai-study/games/control-resonant/browser?actor=eq_artillery_reposition&tab=distance)（48对象）<br>[`eq_sniper_reposition_far`](/ai-study/games/control-resonant/browser?actor=eq_sniper_reposition_far&tab=distance)（43对象） | 2D网格 `35m / 2m` 与 `35m / 3m` | 炮击单位剔除玩家10m内点、偏好25m距离并叠高程差与`lof to player`；狙击手偏好30m距离并串联`elevation task`与`height task`抢占高点 |
-| 拟态掩体与避跳 | [`eq_ranger_fake_cover`](/ai-study/games/control-resonant/browser?actor=eq_ranger_fake_cover&tab=distance)（46对象） | 2D网格 · `ActualPosition` | 用`[gen] no line of sight task`（`1.2`）搜寻无视线遮蔽点，叠加4m避预约与`0x9fdb4cd9`（`path distance - deprioritize jumps`）抑制高频翻越跳跃，与`eq_ranger_fake_cover_out_of_cover`成对切换 |
-| 3D空中与重力平面 | [`eq_seekers_circle_target`](/ai-study/games/control-resonant/browser?actor=eq_seekers_circle_target&tab=distance)（32对象）<br>[`eq_ranger_follow_gravity_anomaly`](/ai-study/games/control-resonant/browser?actor=eq_ranger_follow_gravity_anomaly&tab=distance)（44对象） | 3D网格 · `ActualPosition`<br>双层2D网格 `65m / 4m → 0.5` | 追踪球用`air reservation distance task`与`preferred elevation task`（`5 / 2 / 7 / 3`）维持悬停高程带；21份地面刷怪查询用`0x120fe10e`（`moveplane comparison task`）核对`ThreatPositionUpDirection`反重力行走平面 |
-| 艺术家Boss专属 | [`eq_boss_telekinetic_move_away`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinetic_move_away&tab=distance)（40对象）<br>[`eq_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinetic_debris_stuck&tab=distance)（34对象）<br>[`eq_boss_telekinesis_debris_spawn_damage_zone`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinesis_debris_spawn_damage_zone&tab=distance)（32对象） | 2D网格 · `ActualPosition` | 后撤查询增加相对`ArenaCenter`的50m场地裁剪防止退界；卡位脱困接入`PlayerCameraPosition`/`PlayerCameraDirection`盲区点积、4m预约距与`-10`危险区惩罚；三阶段伤害区刷点结合距离与目标法向夹角生成 |
+| 近战包抄与贴身 | [`eq_brute_surround_target_ground`](/ai-study/games/control-resonant/browser)（43对象） / [`eq_brute_melee_position`](/ai-study/games/control-resonant/browser)（39对象） | 2D网格 `12m / 2m` 与 `4m / 1m` · `PrimaryTarget.LastGroundPosition` | 围攻圈剔除4m内过近点并偏好8m环带、裁剪120°/优选60°扇区；贴身位缩至4m网格与80°裁剪；两者均强制与队友预约点保持3m间隔防叠人 |
+| 远程炮击与狙击 | [`eq_artillery_reposition`](/ai-study/games/control-resonant/browser)（48对象） / [`eq_sniper_reposition_far`](/ai-study/games/control-resonant/browser)（43对象） | 2D网格 `35m / 2m` 与 `35m / 3m` | 炮击单位剔除玩家10m内点、偏好25m距离并叠高程差与`lof to player`；狙击手偏好30m距离并串联`elevation task`与`height task`抢占高点 |
+| 拟态掩体与避跳 | [`eq_ranger_fake_cover`](/ai-study/games/control-resonant/browser)（46对象） | 2D网格 · `ActualPosition` | 用`[gen] no line of sight task`（`1.2`）搜寻无视线遮蔽点，叠加4m避预约与`0x9fdb4cd9`（`path distance - deprioritize jumps`）抑制高频翻越跳跃，与`eq_ranger_fake_cover_out_of_cover`成对切换 |
+| 3D空中与重力平面 | [`eq_seekers_circle_target`](/ai-study/games/control-resonant/browser)（32对象） / [`eq_ranger_follow_gravity_anomaly`](/ai-study/games/control-resonant/browser)（44对象） | 3D网格 · `ActualPosition` / 双层2D网格 `65m / 4m → 0.5` | 追踪球用`air reservation distance task`与`preferred elevation task`（`5 / 2 / 7 / 3`）维持悬停高程带；21份地面刷怪查询用`0x120fe10e`（`moveplane comparison task`）核对`ThreatPositionUpDirection`反重力行走平面 |
+| 艺术家Boss专属 | [`eq_boss_telekinetic_move_away`](/ai-study/games/control-resonant/browser)（40对象） / [`eq_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser)（34对象） / [`eq_boss_telekinesis_debris_spawn_damage_zone`](/ai-study/games/control-resonant/browser)（32对象） | 2D网格 · `ActualPosition` | 后撤查询增加相对`ArenaCenter`的50m场地裁剪防止退界；卡位脱困接入`PlayerCameraPosition`/`PlayerCameraDirection`盲区点积、4m预约距与`-10`危险区惩罚；三阶段伤害区刷点结合距离与目标法向夹角生成 |
 
 ### 3. Luau v6 战斗脚本常量表与 MotionDB / AnimGraph 表现衔接
 
@@ -124,11 +124,7 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
       
         Entry
         →
-        [State #0
-            入口枢纽 / 路由
-          
-          idle
-          `bt_boss_telekinetic_idle` · 11对象 · 默认开局或读档分流](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_idle&tab=bt)
+        [State #0 · 入口枢纽 / 路由 · idle · `bt_boss_telekinetic_idle` · 11对象 · 默认开局或读档分流](/ai-study/games/control-resonant/browser)
       
 
       
@@ -137,47 +133,28 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
         ↓
       
 
-      [State #4
-          开战前序
-        
-        intro
-        `bt_boss_telekinetic_intro` · 19对象 · 置位`IntroStarted`、发`show_health_bar`并锁定瞄准](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_intro&tab=bt)
+      [State #4 · 开战前序 · intro · `bt_boss_telekinetic_intro` · 19对象 · 置位`IntroStarted`、发`show_health_bar`并锁定瞄准](/ai-study/games/control-resonant/browser)
       
         
         !IsTimelineActive &amp;&amp; InCombat
         ↓
       
 
-      [State #5
-          Phase 1
-          Lua: phase_one
-        
-        first phase
-        `bt_boss_telekinetic_projectile_phase` · 584对象 · 9m近战4连段 + 0.9/0.8血线逐层解锁弹幕](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_phase&tab=bt)
+      [State #5 · Phase 1 · Lua: phase_one · first phase · `bt_boss_telekinetic_projectile_phase` · 584对象 · 9m近战4连段 + 0.9/0.8血线逐层解锁弹幕](/ai-study/games/control-resonant/browser)
       
         
         Health ≤ 0.7 (70%)
         ↓
       
 
-      [State #3
-          Phase 2
-          Lua: phase_two
-        
-        projectile storm
-        `bt_boss_telekinetic_projectile_storm` · 204对象 · 升空10s → 33s弱点蓄力窗 → 2s瞄准 + 18s终极弹幕](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_storm&tab=bt)
+      [State #3 · Phase 2 · Lua: phase_two · projectile storm · `bt_boss_telekinetic_projectile_storm` · 204对象 · 升空10s → 33s弱点蓄力窗 → 2s瞄准 + 18s终极弹幕](/ai-study/games/control-resonant/browser)
       
         
         ProjectileStormDone == true
         ↓
       
 
-      [State #2
-          Phase 3
-          Lua: phase_three
-        
-        final phase
-        `bt_boss_telekinetic_final_phase` · 581对象 · 取消血线锁 + 30m强化投射物 + 20m念力碎屑伤害区](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)
+      [State #2 · Phase 3 · Lua: phase_three · final phase · `bt_boss_telekinetic_final_phase` · 581对象 · 取消血线锁 + 30m强化投射物 + 20m念力碎屑伤害区](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)
       
         
         IsDead == true
@@ -185,11 +162,7 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
       
 
       
-        [State #1
-            终结阶段
-          
-          death
-          `bt_boss_telekinetic_death` · 8对象 · 等待死亡演出收尾](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_death&tab=bt)
+        [State #1 · 终结阶段 · death · `bt_boss_telekinetic_death` · 8对象 · 等待死亡演出收尾](/ai-study/games/control-resonant/browser)
         
           on fsm state completed
           →
@@ -200,7 +173,7 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
 
     
 
-    <aside class="crShortcutLane" aria-label="idle 枢纽4条直达捷径">
+    
       
         
         idle 枢纽直达捷径（4 条）
@@ -209,14 +182,10 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
       除常规`BossPhase == 0`进入`intro`外，State #0保留4条跳关出边，兼顾读档恢复与关卡调试断点：
 
       
-        [!IsTimelineActive && BossPhase == 1
-          → first phase (#5)](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_phase&tab=bt)
-        [BossPhase == 2
-          → projectile storm (#3)](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_storm&tab=bt)
-        [BossPhase == 3
-          → final phase (#2)](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)
-        [IsDead == true
-          → death (#1)](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_death&tab=bt)
+        [!IsTimelineActive && BossPhase == 1 · → first phase (#5)](/ai-study/games/control-resonant/browser)
+        [BossPhase == 2 · → projectile storm (#3)](/ai-study/games/control-resonant/browser)
+        [BossPhase == 3 · → final phase (#2)](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)
+        [IsDead == true · → death (#1)](/ai-study/games/control-resonant/browser)
       
 
       
@@ -236,18 +205,19 @@ Boss的真正入口并不是FSM，而是外层总控行为树`bt_boss_telekineti
 
       
 
-    </aside>
+    
+
   
 
 Remedy把`idle`设计为默认路由与读档/测试断点共用的枢纽态（按`BossPhase == 0/1/2/3`和`IsDead`直达各阶段），而正常流程则沿`intro → first phase → projectile storm → final phase → death → ExitNode`单向推进，并在三个战斗主体阶段入口经`LuaEventDecorator`向脚本层广播`phase_one`/`phase_two`/`phase_three`。
 
 ### 3. 底层分阶段行为树、Boss EQS 与 Luau 脚本闭环
 
-- 入场态（[`bt_boss_telekinetic_intro`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_intro&tab=bt)，19对象）：切换导航模式、置位`IntroStarted`、触发`show_health_bar`，并启动`AimService`持续盯住`PrimaryTarget.AimPosition`；与此同时`barrage_boss_intro_controller.binlua`托管开场过场时间轴`barrage_boss_intro_timeline`与跳过逻辑，结束后移交一阶段。
-- 一阶段投射压制（[`bt_boss_telekinetic_projectile_phase`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_phase&tab=bt)，584对象）：入场先消费`DoCombatTransition`发`start_first_phase`并甩出一发开场`launchsequence_big`。主循环里若玩家贴身进入`PrimaryTarget.Distance ≤ 9m`且`StompCooldown`就绪，则进入`RandomSelectorNode`从4套近战连段（`aistomp→aiswipe→aistomp`、`aistomp→aiswipe→aiswipe`、`aiswipe→aiswipe`、`aistomp→aiswipe`）中随机抽选反击；当`RepositionCountdown`到期时调用[`eq_boss_telekinetic_move_away`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinetic_move_away&tab=distance)，在相对`ArenaCenter` 50m的场地圆内拉开安全距。远程攻击按血量阶梯加码：`Health`过`0.9`线开放20m内`launchsequence_big`重型投射物（由`projectile_boss_telekinetic_big.binlua`处理落点冲击波`iw_boss_telekinetic_debris_car_projectile_impact`），过`0.8`线解锁`launchsequence_1`水平弹幕、`launchsequence_seekers`追踪弹（射程40m）与`launchsequence_2`进阶弹幕。
-- 二阶段弹幕风暴（[`bt_boss_telekinetic_projectile_storm`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_projectile_storm&tab=bt)，204对象）：血量触及`0.7`转场后，Boss先锁`DisableFullBodyDamage`防常规受击打断，调用脚本`hide_platforms`与Lua事件`toggle_mouth_blocker`，随后读取由`barrage_boss_arena_script.binlua`写入黑板的`AbilityPositionAir`（`super_attack_air`）升空（`tkdebrisabilitystormmove`，上限10s，对应`tkdebris_ability_storm_move_db.binmotiondb`）。紧接着进入长达33s的`wait - charge ability`高潮博弈窗口：向`boss_telekinetic_debris_script.binlua`发出`unhide_weakpoint`并置位动画参数`weakpointrevealed`暴露弱点，同时驱动`unhide_platforms`/`vfx_destroy_platforms`操控场地平台；若玩家未能在蓄力期打断，则在`hide_weakpoint`（1s）后发`projectile_storm_start`，经2s瞄准前摇进入18s终极弹幕轰炸（`abilitystormshooting` + `launchsequence_ultimate`，弹体破碎与物理初速度由`projectile_boss_telekinetic_storm.binlua`接管）。收尾播放`tkdebrisabilitystormcompleted`落地并置位`GroundedMode`与`ProjectileStormDone = true`，交回FSM切入终局。
-- 三阶段终局强化（[`bt_boss_telekinetic_final_phase`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)，581对象）：顶层先检视`WeakPointDestroyed`（来自`boss_telekinetic_debris_script`与`barrage_boss_arena_script`的`on_destroyed_weakpoint`回调）与`WeakPointStun`兑现破防硬直收益；常规招式彻底取消一阶段的0.9/0.8血量门槛，EQS脱离范围扩展至20m并在移动中开关`damage_zone_timer_on/off`，重型投射物升级为30m射程的`aiprojectile2` + `launchsequence_big_2`（持续参数由3升至5）。同时新增`EqsEntitySpawnerService`调用[`eq_boss_telekinesis_debris_spawn_damage_zone`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinesis_debris_spawn_damage_zone&tab=distance)在玩家周边20m内刷出念力碎屑持续伤害区，由`telekinesis_debris_damage_zone_script.binlua`接管预警延迟`zone_activation_delay`、持续时长`zone_duration`与盒体/球体碰撞检测（`nl_test_box_point`/`nl_test_sphere_sphere`），受`DamageZoneCooldown`与`DamageZoneBlockTimer`双计时器节流。
-- 卡位防白嫖子树（[`bt_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_debris_stuck&tab=bt)，107对象）：在一阶段与三阶段均作为`stuck behavior`被外部引用。一旦`StuckDetectionService`将`StuckState`置非零，Boss先在15m内随机发射`launchsequence_1`/`launchsequence_2`压制玩家，随后关闭避障并调用专属[`eq_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser?actor=eq_boss_telekinetic_debris_stuck&tab=distance)（结合玩家镜头点积盲区、4m避预约与`-10`危险区惩罚）执行脱困移动。
+- 入场态（[`bt_boss_telekinetic_intro`](/ai-study/games/control-resonant/browser)，19对象）：切换导航模式、置位`IntroStarted`、触发`show_health_bar`，并启动`AimService`持续盯住`PrimaryTarget.AimPosition`；与此同时`barrage_boss_intro_controller.binlua`托管开场过场时间轴`barrage_boss_intro_timeline`与跳过逻辑，结束后移交一阶段。
+- 一阶段投射压制（[`bt_boss_telekinetic_projectile_phase`](/ai-study/games/control-resonant/browser)，584对象）：入场先消费`DoCombatTransition`发`start_first_phase`并甩出一发开场`launchsequence_big`。主循环里若玩家贴身进入`PrimaryTarget.Distance ≤ 9m`且`StompCooldown`就绪，则进入`RandomSelectorNode`从4套近战连段（`aistomp→aiswipe→aistomp`、`aistomp→aiswipe→aiswipe`、`aiswipe→aiswipe`、`aistomp→aiswipe`）中随机抽选反击；当`RepositionCountdown`到期时调用[`eq_boss_telekinetic_move_away`](/ai-study/games/control-resonant/browser)，在相对`ArenaCenter` 50m的场地圆内拉开安全距。远程攻击按血量阶梯加码：`Health`过`0.9`线开放20m内`launchsequence_big`重型投射物（由`projectile_boss_telekinetic_big.binlua`处理落点冲击波`iw_boss_telekinetic_debris_car_projectile_impact`），过`0.8`线解锁`launchsequence_1`水平弹幕、`launchsequence_seekers`追踪弹（射程40m）与`launchsequence_2`进阶弹幕。
+- 二阶段弹幕风暴（[`bt_boss_telekinetic_projectile_storm`](/ai-study/games/control-resonant/browser)，204对象）：血量触及`0.7`转场后，Boss先锁`DisableFullBodyDamage`防常规受击打断，调用脚本`hide_platforms`与Lua事件`toggle_mouth_blocker`，随后读取由`barrage_boss_arena_script.binlua`写入黑板的`AbilityPositionAir`（`super_attack_air`）升空（`tkdebrisabilitystormmove`，上限10s，对应`tkdebris_ability_storm_move_db.binmotiondb`）。紧接着进入长达33s的`wait - charge ability`高潮博弈窗口：向`boss_telekinetic_debris_script.binlua`发出`unhide_weakpoint`并置位动画参数`weakpointrevealed`暴露弱点，同时驱动`unhide_platforms`/`vfx_destroy_platforms`操控场地平台；若玩家未能在蓄力期打断，则在`hide_weakpoint`（1s）后发`projectile_storm_start`，经2s瞄准前摇进入18s终极弹幕轰炸（`abilitystormshooting` + `launchsequence_ultimate`，弹体破碎与物理初速度由`projectile_boss_telekinetic_storm.binlua`接管）。收尾播放`tkdebrisabilitystormcompleted`落地并置位`GroundedMode`与`ProjectileStormDone = true`，交回FSM切入终局。
+- 三阶段终局强化（[`bt_boss_telekinetic_final_phase`](/ai-study/games/control-resonant/browser?actor=bt_boss_telekinetic_final_phase&tab=bt)，581对象）：顶层先检视`WeakPointDestroyed`（来自`boss_telekinetic_debris_script`与`barrage_boss_arena_script`的`on_destroyed_weakpoint`回调）与`WeakPointStun`兑现破防硬直收益；常规招式彻底取消一阶段的0.9/0.8血量门槛，EQS脱离范围扩展至20m并在移动中开关`damage_zone_timer_on/off`，重型投射物升级为30m射程的`aiprojectile2` + `launchsequence_big_2`（持续参数由3升至5）。同时新增`EqsEntitySpawnerService`调用[`eq_boss_telekinesis_debris_spawn_damage_zone`](/ai-study/games/control-resonant/browser)在玩家周边20m内刷出念力碎屑持续伤害区，由`telekinesis_debris_damage_zone_script.binlua`接管预警延迟`zone_activation_delay`、持续时长`zone_duration`与盒体/球体碰撞检测（`nl_test_box_point`/`nl_test_sphere_sphere`），受`DamageZoneCooldown`与`DamageZoneBlockTimer`双计时器节流。
+- 卡位防白嫖子树（[`bt_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser)，107对象）：在一阶段与三阶段均作为`stuck behavior`被外部引用。一旦`StuckDetectionService`将`StuckState`置非零，Boss先在15m内随机发射`launchsequence_1`/`launchsequence_2`压制玩家，随后关闭避障并调用专属[`eq_boss_telekinetic_debris_stuck`](/ai-study/games/control-resonant/browser)（结合玩家镜头点积盲区、4m避预约与`-10`危险区惩罚）执行脱困移动。
 
 ## 边界说明与诚实口径
 

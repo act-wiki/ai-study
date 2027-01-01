@@ -40,9 +40,11 @@ npm run web
 npm run web:publish
 npm run app
 
-# 4. Mod 打包与离线冒烟测试（MHR / 影之刃零 / 鬼武者：剑之道）
+# 4. Mod 打包与离线冒烟测试（MHR / 只狼 / 影之刃零 / 鬼武者：剑之道）
 node games/mhr/mod/scripts/pack-mod.mjs
+node games/sekiro/mod/scripts/pack-mod.mjs
 node games/mhr/mod/tests/smoke.mjs
+node games/sekiro/mod/tests/smoke.mjs
 node games/pbz/mod/tests/smoke.mjs
 node games/onimusha/mod/tests/smoke.mjs
 ```
@@ -62,6 +64,7 @@ node games/onimusha/mod/tests/smoke.mjs
 - [x] 《影之刃零》（UE 5.7.4 `SGameAI`全90敌种 / 1,419棵BT / 99.24%节点覆盖 / 43套策略路由 / 20张StateTree / 3,852处权重）与《鬼武者：剑之道》（全26敌人族 / 500张BTable / 42,554行指令 / 3,572处权重 / 8,346条Action映射）均已完成结构化行为表与策略树完整解析，并升级为对齐MHR/只狼水准的原生5页签工作台（`流图 | 招式 | 距离 | 参数 | 源码`），保持精简档定位不升格战报调试台。
 - [x] 完成全仓深度审计修复：发布与CI脚本加固、按页懒挂载工作台、HFSM内核/沙盒/IDE缺陷清零、图引擎与工作台公共底座收敛及MHR↔只狼调试台对齐、各游戏只读Mod防CTD与`trace/0`格式加固、拆包工具边界校验与`games/UNPACKING.md`实录修复（离线单文件桌面App最新构建为`28.3MB`）。
 - [x] 落地AI-Ready第一层与第三层：构建期自动输出`/llms.txt`、`/llms-hfsm.txt`（单文件HFSM.TS语法+6份可运行范例+API写作包）、全站纯净`.md`镜像（含从`mhrStoryData.ts`/`sekiroStoryData.ts`同源合成的6章MHR/只狼拆解镜像）、`robots.txt`（屏蔽`fixtures/`/`samples/`/`downloads/`）、`sitemap.xml`，以及页面`<head>`的`alternate` Markdown发现链接、`canonical`、OpenGraph、SPA `noindex`与`WebSite`/`TechArticle` JSON-LD，同步接入开发期实时中间件与公开发布审计（`aiReady.test.ts`）。
+- [x] 完成第二轮全仓深度审查与性能优化收口：丝之歌高密主FSM正交布局引入自适应`BRANDES_KOEPF`与浏览器Web Worker（单向耗时从36.35s降至0.86s）并修复竖排高侧注跨框穿线；HFSM沙盒封堵异步微任务预算逃逸、修正同帧`watch`/`leave`断点顺序与双编辑边界并补齐`pick`条件/动态权重控件；Rust无边框桌面壳拦截同源新窗口逃逸、固定首选端口+单实例互斥、升级SplitMix64真`O(1)`流掩码与8向边缘缩放；只狼C++ Mod加固`DllMain(lpReserved)`、可读页扫描、三锁解耦与CJK字体探测，鬼武者与影之刃零Mod统一输出`trace/0`；补齐MHR/只狼调试台手工覆写下拉与只狼倍速/结束归因对等，合并静态资源至`site/assets/`并完成全站超600行业务文件与词典隔离拆分。
 
 ### V0.8 · 只狼五步闭环、双编辑在线IDE、离线单文件打包与规格重构（2026-12-29）
 

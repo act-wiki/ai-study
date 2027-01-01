@@ -1,0 +1,1 @@
+const t=new Map;function l(e,o,c=2){const i=Math.max(1,c);for(t.has(e)&&t.delete(e),t.set(e,o);t.size>i;){const s=t.entries().next().value;if(!s)break;const[n,a]=s;t.delete(n);try{a()}catch{}}}export{l as t};

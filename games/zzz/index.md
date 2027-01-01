@@ -49,81 +49,28 @@
 
   
     
-      [L1
-          自研ECS实体与基础服务层
-          137 DLL · 427.87MB il2cpp
-        
-        NapEcsAssembly + Foundation.*（属性/Buff/事件总线）+ RVO
-        
-          `NapEcsAssembly.dll`
-          `Nap.Collections.dll`
-          `Foundation.Attribute`
-          `Foundation.Buff`
-          `Foundation.EventDispatcher`
-          `RVO.dll`
-          `IFix.Core.dll`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l1)
+      [L1 · 自研ECS实体与基础服务层 · 137 DLL · 427.87MB il2cpp · NapEcsAssembly + Foundation.*（属性/Buff/事件总线）+ RVO · `NapEcsAssembly.dll` · `Nap.Collections.dll` · `Foundation.Attribute` · `Foundation.Buff` · `Foundation.EventDispatcher` · `RVO.dll` · `IFix.Core.dll`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l1)
       
         
         ↓ 广播战斗事件（EventStimulusConfig）并同步黑板与群组状态
       
 
-      [L2
-          四套并行决策编排层
-          4套内核 · GENERAL_SUBTREE
-        
-        BehaviorDesigner（+AOT/原生模块）· StateTreeCore · ParadoxNotion
-        
-          
-            战斗行为树
-            `BehaviorDesigner + AOT + NapBTreeModule`
-          
-          
-            层级状态树
-            `StateTreeCore + StateTreeSerialize`
-          
-          
-            流程与避障
-            `ParadoxNotion + RVO / NavMesh`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l2)
+      [L2 · 四套并行决策编排层 · 4套内核 · GENERAL_SUBTREE · BehaviorDesigner（+AOT/原生模块）· StateTreeCore · ParadoxNotion · 战斗行为树 · `BehaviorDesigner + AOT + NapBTreeModule` · 层级状态树 · `StateTreeCore + StateTreeSerialize` · 流程与避障 · `ParadoxNotion + RVO / NavMesh`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l2)
       
         
         ↓ 调用点位打分、动作标签路由与群组协同动作
       
 
-      [L3
-          空间评估、刺激反应与邦布协战层
-          173条 .rdata 配置类
-        
-        PointScoreCalacutor + EventStimulus + GlobalReaction + BangbooAbility
-        
-          `ConfigPointScoreCalacutor`
-          `Attractor*`
-          `EventStimulusConfig`
-          `GlobalReactionConfig`
-          `ConfigBanReactionTag`
-          `FMonsterMemberLeftCheckAction`
-          `BangbooAbilityTemplateConfig`
-          `PartnerAvatarConfig`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l3)
+      [L3 · 空间评估、刺激反应与邦布协战层 · 173条 .rdata 配置类 · PointScoreCalacutor + EventStimulus + GlobalReaction + BangbooAbility · `ConfigPointScoreCalacutor` · `Attractor*` · `EventStimulusConfig` · `GlobalReactionConfig` · `ConfigBanReactionTag` · `FMonsterMemberLeftCheckAction` · `BangbooAbilityTemplateConfig` · `PartnerAvatarConfig`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l3)
       
         
         ↓ 经FlatBuffers / FlexBuffers / Mdb 零拷贝加载配置分卷
       
 
-      [L4
-          零拷贝序列化与304.76MB数据分包层
-          42个配置分卷 · 占比0.51%
-        
-        FlatBuffers + FlexBuffers + Mdb + 42个独立配置块
-        
-          `FlatBuffers.dll`
-          `FlexBuffers.dll`
-          `Mdb.dll`
-          `Protobuf.dll`
-          `Sirenix.Serialization.AOTGenerated`
-          `26基础块 243.56MB`
-          `16热更块 61.20MB`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l4)
+      [L4 · 零拷贝序列化与304.76MB数据分包层 · 42个配置分卷 · 占比0.51% · FlatBuffers + FlexBuffers + Mdb + 42个独立配置块 · `FlatBuffers.dll` · `FlexBuffers.dll` · `Mdb.dll` · `Protobuf.dll` · `Sirenix.Serialization.AOTGenerated` · `26基础块 243.56MB` · `16热更块 61.20MB`](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l4)
     
 
-    <aside class="zzzSideCol" aria-label="数据分包隔离与镜像体检摘要">
+    
       
         
           数据块与美术包物理隔离
@@ -180,9 +127,9 @@
         
 
         
-          <i class="zzzDot zzzDot--state"></i>`il2cpp` 427.87MB
-          <i class="zzzDot zzzDot--sub"></i>`.rdata` 58.44MB
-          <i class="zzzDot zzzDot--muted"></i>`.pdata` 16.56MB · `.text` 13.85MB · 其余段 33.35MB
+          `il2cpp` 427.87MB
+          `.rdata` 58.44MB
+          `.pdata` 16.56MB · `.text` 13.85MB · 其余段 33.35MB
         
 
         
@@ -194,7 +141,8 @@
 
       
 
-    </aside>
+    
+
   
 
 ### 为什么高速长线动作游戏不押注单一AI框架
@@ -249,7 +197,7 @@
 在这套程序集边界之外，《绝区零》的资产工程还有一个极适合长线动作手游借鉴的设计——配置数据块与巨量美术包的彻底分离，叠加双轨热更新机制（[304.76MB热更架构决策流](/ai-study/games/zzz/browser?tab=flow&mode=decision&entity=zzz-hotfix-pipeline)、[L4数据分包层](/ai-study/games/zzz/browser?tab=flow&mode=arch&layer=zzz-l4)与[PE段体检JSON](/ai-study/games/zzz/browser?tab=source&file=zzz-static-summary)）：
 
 - 304.76MB配置块 vs 59.98GB美术块：`StreamingAssets/Blocks`中共有11,040个美术与音频`.blk`（59,975.64MB），而全部游戏数值与AI配置被收束在42个独立数据分卷中——包含26个基础块`StreamingAssets/Blocks/Data`（243.56MB，完整收录于[工作台名册页](/ai-study/games/zzz/browser?tab=roster&roster=zzz-blk-1)）与16个增量热更块`Persistent/Blocks/Data`（61.20MB，`persistent_data_revision=21229610`覆写基线`20542020`），合计仅占客户端块总量的0.51%。
-- 26个基础配置块的分卷梯度：名册实测显示26个基础块并非随意切割，而是按体量呈现三档结构——3个轻量索引/引导块（`<2MB`，如`#01 3594325367.blk` 1.39MB `tag [1]`、`#25 784543083.blk` 0.43MB `tag [3]`、`#26 3856918988.blk` 0.86MB）、12个标准切片块（9个约4.00–4.10MB常规表分卷与3个10.45–13.90MB中大块），以及11个大型核心配置块（14.20–16.63MB，最大块为[`#17 2517508759.blk`](/ai-study/games/zzz/browser?tab=roster&roster=zzz-blk-17) 16.63MB，集中承载大表、多语言与AI/技能二进制配置）。
+- 26个基础配置块的分卷梯度：名册实测显示26个基础块并非随意切割，而是按体量呈现三档结构——3个轻量索引/引导块（`<2MB`，如`#01 3594325367.blk` 1.39MB `tag [1]`、`#25 784543083.blk` 0.43MB `tag [3]`、`#26 3856918988.blk` 0.86MB）、12个标准切片块（9个约4.00–4.10MB常规表分卷与3个10.45–13.90MB中大块），以及11个大型核心配置块（14.20–16.63MB，最大块为[`#17 2517508759.blk`](/ai-study/games/zzz/browser) 16.63MB，集中承载大表、多语言与AI/技能二进制配置）。
 - 双轨低成本热更：常规Boss数值平衡、行为树权重微调或新活动配置只需下发`Persistent/Blocks/Data`里的几个4MB级差分配置块，经`FlatBuffers`/`FlexBuffers`/`Mdb`零拷贝加载；遇到需要修正线上战斗逻辑缺陷的紧急情况，则由`IFix.Core.dll`（腾讯InjectFix）对IL2CPP编译代码实施补丁级热修，配`HDiffPatch.dll`压缩更新包体积，无需惊动550.07MB主程序与60GB美术包。
 
 ## 边界说明与诚实口径

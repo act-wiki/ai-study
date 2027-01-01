@@ -40,11 +40,7 @@
 
   
     
-      [L1 · 群战指挥与防围殴层
-          97条原语 · 6态势 · 6计时器
-        
-        Groupthink:: 群战协同与主攻权配额中枢
-        多阵营列表 → 14项`Exclusion*`裁剪 → 徒党/前锋排序 → 门票审批与FPS自适应冷却。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l1)
+      [L1 · 群战指挥与防围殴层 · 97条原语 · 6态势 · 6计时器 · Groupthink:: 群战协同与主攻权配额中枢 · 多阵营列表 → 14项`Exclusion*`裁剪 → 徒党/前锋排序 → 门票审批与FPS自适应冷却。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l1)
       
         [状态控制 (20)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-0)
         [门票判定 (27)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-1)
@@ -60,15 +56,11 @@
     
 
     
-      [L2 · 高层状态图与黑板层
-          20/20 _RGK0000（4,556块）· 14项API
-        
-        kids::aigraph（KIDSGRAPH + LocalBlackboard）
-        经`AIGraphAgentNameHash`/`StateMachineNameHash`绑定二进制图，配局部黑板与`mud::from_kidshost::EvaluateScript`。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l2)
+      [L2 · 高层状态图与黑板层 · 20/20 _RGK0000（4,556块）· 14项API · kids::aigraph（KIDSGRAPH + LocalBlackboard） · 经`AIGraphAgentNameHash`/`StateMachineNameHash`绑定二进制图，配局部黑板与`mud::from_kidshost::EvaluateScript`。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l2)
       
         [aigraph API (14)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-aigraph)
-        [root 7图 (2,861块)](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0xce279af4)
-        [system 13图 (1,695块)](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x102dd706)
+        [root 7图 (2,861块)](/ai-study/games/nioh3-demo/browser)
+        [system 13图 (1,695块)](/ai-study/games/nioh3-demo/browser)
         [20图头部表](/ai-study/games/nioh3-demo/browser?tab=source&file=nioh3-rgk-headers)
       
 
@@ -80,11 +72,7 @@
     
 
     
-      [L3 · 战术决策树与招式集层
-          11类BT节点 · BehaviorTreeThread
-        
-        KTGLBehaviorTree + CActionSetNode动作集
-        独立线程运行复合/装饰/叶节点，以`CBehaviorTreeDynamicLinkNode`热插拔招式子树，由`ActionSet_id_`索引招式表。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l3)
+      [L3 · 战术决策树与招式集层 · 11类BT节点 · BehaviorTreeThread · KTGLBehaviorTree + CActionSetNode动作集 · 独立线程运行复合/装饰/叶节点，以`CBehaviorTreeDynamicLinkNode`热插拔招式子树，由`ActionSet_id_`索引招式表。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l3)
       
         [11类BT节点](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-bt-nodes)
         [ShuraIkusaba (15)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-shura-boss)
@@ -99,13 +87,9 @@
     
 
     
-      [L4 · 动作图与导航执行层
-          18,323 _A2G0400 · 6 _N1G0000 · 5 mmdb
-        
-        kids::automaton AnimGraph + 骨骼分层混合 + 导航网格
-        经`ApplyAction*`落地动画状态机，由`LayeredBlendSkeleton`叠加上半身远程射击并结合导航网格位移。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l4)
+      [L4 · 动作图与导航执行层 · 18,323 _A2G0400 · 6 _N1G0000 · 5 mmdb · kids::automaton AnimGraph + 骨骼分层混合 + 导航网格 · 经`ApplyAction*`落地动画状态机，由`LayeredBlendSkeleton`叠加上半身远程射击并结合导航网格位移。](/ai-study/games/nioh3-demo/browser?tab=flow&mode=arch&layer=nioh3-l4)
       
-        [dok_191f2be8样本](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-dok-0x191f2be8)
+        [dok_191f2be8样本](/ai-study/games/nioh3-demo/browser)
         [42种RDB魔数](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-rdb-types)
         [625行AI符号](/ai-study/games/nioh3-demo/browser?tab=source&file=nioh3-ai-strings)
       
@@ -126,7 +110,7 @@ Katana Engine不按可读路径存放资源，而是经`IDRK0000`索引表按32-
 | `type_hash` | 条目数 | 实测魔数 | 角色说明 |
 | --- | --- | --- | --- |
 | `0xb1630f51` | 20（`root` 7 + `system` 13） | `_RGK0000` / `INGK0000` | `KIDSGRAPH`状态与行为图，20/20全部字节精确解出，合计4,556个`INGK0000`节点块 |
-| `0x20a6a0bb` | 12,149 | `_DOK0000` / `IDOK0000` | `KIDSOBJDB`核心对象数据库，样本[`0x191f2be8`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-dok-0x191f2be8)直接露出敌人动画图与脚本行为更新桥接 |
+| `0x20a6a0bb` | 12,149 | `_DOK0000` / `IDOK0000` | `KIDSOBJDB`核心对象数据库，样本[`0x191f2be8`](/ai-study/games/nioh3-demo/browser)直接露出敌人动画图与脚本行为更新桥接 |
 | `0x6fa91671` | 18,323 | `_A2G0400` | G2A骨骼动画资产 |
 | `0x54738c76` | 10,444 | `OC1G2` | 场景与角色碰撞体 |
 | `0x786dcd84` | 6 | `_N1G0000` | 大型关卡导航网格，供AI寻路与包围走位 |
@@ -136,14 +120,14 @@ Katana Engine不按可读路径存放资源，而是经`IDRK0000`索引表按32-
 
 | 来源卷与分块格式 | 规模档位（份数） | 文件哈希（`INGK0000`块数 / 解压字节） | 架构观察 |
 | --- | --- | --- | --- |
-| `root.rdb`（`0x8baaa1ce.fdata`，`flags=0x120000` · 7份合计2,861块 / 1,097,348B） | 重型主图 · 430–431块（3份） | [`0xce279af4`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0xce279af4)（431 / 162,988B）、[`0x05c37956`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x05c37956)（430 / 162,640B）、[`0xd813e276`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0xd813e276)（430 / 162,640B） | 全部分布在392–431块窄区间，且出现三组完全等长双胞胎图（162,640B×2、152,344B×2、152,196B×2），疑似同骨架变体或双版本状态机模板 |
-| `root.rdb`（同上） | 常规主图 · 392–393块（4份） | [`0x1e710c81`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x1e710c81)（393 / 152,344B）、[`0x92b508c4`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x92b508c4)（393 / 152,344B）、[`0x0bc5547f`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x0bc5547f)（392 / 152,196B）、[`0x20e55b61`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x20e55b61)（392 / 152,196B） | 与430块档合计贡献全库62.8%节点块（2,861/4,556），承载主力角色/敌人的重型通用宏观图 |
-| `system.rdb`（`0x38f972af.fdata`，`flags=0x420000` · 13份合计1,695块 / 693,512B） | 大型系统图 · 301–430块（3份） | [`0x102dd706`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x102dd706)（430 / 165,340B）、[`0x8698a511`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x8698a511)（398 / 158,308B）、[`0x024496ee`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x024496ee)（301 / 123,628B） | 体量与`root.rdb`主图相当（`0x102dd706`更达165,340B全库最大字节），承担常驻核心系统级控制图 |
-| `system.rdb`（同上） | 中型系统图 · 121–185块（2份） | [`0x0fd85e42`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x0fd85e42)（185 / 79,820B）、[`0x8e1fea2e`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x8e1fea2e)（121 / 49,864B） | 跨数量级阶梯的中段，对应独立子系统或专项状态机 |
-| `system.rdb`（同上） | 轻量模块图 · 29–63块（5份） | [`0x7d27d0cb`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x7d27d0cb)（63 / 24,052B）、[`0xc5b96011`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0xc5b96011)（54 / 22,412B）、[`0xe2b5c40e`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0xe2b5c40e)（45 / 21,068B）、[`0xf48e2834`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0xf48e2834)（43 / 20,740B）、[`0x29333715`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x29333715)（29 / 17,292B） | 紧凑型辅助状态图，常用于伴随行为、机关交互或轻量控制回路 |
-| `system.rdb`（同上） | 极简子图 · 4–14块（3份） | [`0xe6526cb6`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0xe6526cb6)（14 / 8,360B）、[`0x4c54a89c`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x4c54a89c)（8 / 1,420B）、[`0x896d93ea`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-sysrgk-0x896d93ea)（4 / 1,208B） | 最小图仅4个`INGK0000`块、1.2KB，证实`system.rdb`同时收纳极轻量原子级状态图模板 |
+| `root.rdb`（`0x8baaa1ce.fdata`，`flags=0x120000` · 7份合计2,861块 / 1,097,348B） | 重型主图 · 430–431块（3份） | [`0xce279af4`](/ai-study/games/nioh3-demo/browser)（431 / 162,988B）、[`0x05c37956`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x05c37956)（430 / 162,640B）、[`0xd813e276`](/ai-study/games/nioh3-demo/browser)（430 / 162,640B） | 全部分布在392–431块窄区间，且出现三组完全等长双胞胎图（162,640B×2、152,344B×2、152,196B×2），疑似同骨架变体或双版本状态机模板 |
+| `root.rdb`（同上） | 常规主图 · 392–393块（4份） | [`0x1e710c81`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x1e710c81)（393 / 152,344B）、[`0x92b508c4`](/ai-study/games/nioh3-demo/browser)（393 / 152,344B）、[`0x0bc5547f`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-rgk-0x0bc5547f)（392 / 152,196B）、[`0x20e55b61`](/ai-study/games/nioh3-demo/browser)（392 / 152,196B） | 与430块档合计贡献全库62.8%节点块（2,861/4,556），承载主力角色/敌人的重型通用宏观图 |
+| `system.rdb`（`0x38f972af.fdata`，`flags=0x420000` · 13份合计1,695块 / 693,512B） | 大型系统图 · 301–430块（3份） | [`0x102dd706`](/ai-study/games/nioh3-demo/browser)（430 / 165,340B）、[`0x8698a511`](/ai-study/games/nioh3-demo/browser)（398 / 158,308B）、[`0x024496ee`](/ai-study/games/nioh3-demo/browser)（301 / 123,628B） | 体量与`root.rdb`主图相当（`0x102dd706`更达165,340B全库最大字节），承担常驻核心系统级控制图 |
+| `system.rdb`（同上） | 中型系统图 · 121–185块（2份） | [`0x0fd85e42`](/ai-study/games/nioh3-demo/browser)（185 / 79,820B）、[`0x8e1fea2e`](/ai-study/games/nioh3-demo/browser)（121 / 49,864B） | 跨数量级阶梯的中段，对应独立子系统或专项状态机 |
+| `system.rdb`（同上） | 轻量模块图 · 29–63块（5份） | [`0x7d27d0cb`](/ai-study/games/nioh3-demo/browser)（63 / 24,052B）、[`0xc5b96011`](/ai-study/games/nioh3-demo/browser)（54 / 22,412B）、[`0xe2b5c40e`](/ai-study/games/nioh3-demo/browser)（45 / 21,068B）、[`0xf48e2834`](/ai-study/games/nioh3-demo/browser)（43 / 20,740B）、[`0x29333715`](/ai-study/games/nioh3-demo/browser)（29 / 17,292B） | 紧凑型辅助状态图，常用于伴随行为、机关交互或轻量控制回路 |
+| `system.rdb`（同上） | 极简子图 · 4–14块（3份） | [`0xe6526cb6`](/ai-study/games/nioh3-demo/browser)（14 / 8,360B）、[`0x4c54a89c`](/ai-study/games/nioh3-demo/browser)（8 / 1,420B）、[`0x896d93ea`](/ai-study/games/nioh3-demo/browser)（4 / 1,208B） | 最小图仅4个`INGK0000`块、1.2KB，证实`system.rdb`同时收纳极轻量原子级状态图模板 |
 
-而在12,149份`_DOK0000`对象库中，已解样本[`dok_191f2be8.bin`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-dok-0x191f2be8)（3,200B）暴露出14条可读符号，包括`AnimGraph::CP_HUMAN_COMMON_UPPER_GATLING_SHOOT_LOOP_ENEMY`、`kids::animationgraph::blend::LayeredBlendSkeleton`、`CreateApplyTargetSkeletonClone`与`mud::from_kidshost::UpdateBehavior`。这印证了KIDSOBJDB充当引擎粘合容器：把敌人上半身远程射击循环叠加层、骨骼克隆混合与宿主机脚本行为更新封装在一起，免去AI层为“边移动边射击”拆出组合爆炸的静态动作态。
+而在12,149份`_DOK0000`对象库中，已解样本[`dok_191f2be8.bin`](/ai-study/games/nioh3-demo/browser)（3,200B）暴露出14条可读符号，包括`AnimGraph::CP_HUMAN_COMMON_UPPER_GATLING_SHOOT_LOOP_ENEMY`、`kids::animationgraph::blend::LayeredBlendSkeleton`、`CreateApplyTargetSkeletonClone`与`mud::from_kidshost::UpdateBehavior`。这印证了KIDSOBJDB充当引擎粘合容器：把敌人上半身远程射击循环叠加层、骨骼克隆混合与宿主机脚本行为更新封装在一起，免去AI层为“边移动边射击”拆出组合爆炸的静态动作态。
 
 ### 2. 双层个体大脑：`kids::aigraph`（14项API）与`KTGLBehaviorTree`（11类节点）
 
@@ -177,30 +161,15 @@ Katana Engine不按可读路径存放资源，而是经`IDRK0000`索引表按32-
   
 
   
-    [01 阵营建表
-      多阵营初始化
-      `InitEnemy/Friend/Third/WorldNpcList` + `CopyList`生成工作副本
-      gt-2 · 17条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-2)
+    [01 阵营建表 · 多阵营初始化 · `InitEnemy/Friend/Third/WorldNpcList` + `CopyList`生成工作副本 · gt-2 · 17条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-2)
     →
-    [02 互斥过滤
-      14项`Exclusion*`
-      剔除未察觉、脱战、远程射击中、特定动作态与已占职责候选怪
-      gt-3 · 14条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-3)
+    [02 互斥过滤 · 14项`Exclusion*` · 剔除未察觉、脱战、远程射击中、特定动作态与已占职责候选怪 · gt-3 · 14条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-3)
     →
-    [03 排序编队
-      徒党与前后职责
-      `SortListByRoleVanPriority` / `ForTotouOpponent`，头设前锋尾设支援
-      gt-2 · 职责派发](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-2)
+    [03 排序编队 · 徒党与前后职责 · `SortListByRoleVanPriority` / `ForTotouOpponent`，头设前锋尾设支援 · gt-2 · 职责派发](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-2)
     →
-    [04 门票审批
-      镜头与态势核验
-      查`LockonTarget`、倒地、难度与注视人数，满额则`CancelWantToAttack`
-      gt-1 · 27条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-1)
+    [04 门票审批 · 镜头与态势核验 · 查`LockonTarget`、倒地、难度与注视人数，满额则`CancelWantToAttack` · gt-1 · 27条](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-1)
     →
-    [05 派发与冷却
-      6态势 + FPS计时
-      下发6态与主副目标，按`TimerByFPS`折算6套冷却并随机错峰
-      gt-0(20) + gt-4(19)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-4)
+    [05 派发与冷却 · 6态势 + FPS计时 · 下发6态与主副目标，按`TimerByFPS`折算6套冷却并随机错峰 · gt-0(20) + gt-4(19)](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-gt-4)
   
 
 站内浏览器已将全部97条原语按职责拆分为5组，每组内部结构高度工整：
@@ -226,17 +195,17 @@ Katana Engine不按可读路径存放资源，而是经`IDRK0000`索引表按32-
 
 ### 1. `ShuraIkusaba::*`（15条）双轨Boss编排与多模式统一框架
 
-在[修罗战场规则组（15条）](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-shura-boss)与名册[`ShuraIkusaba Boss System`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-shura-boss)中，可以看到本作将开放战场探索与Boss战清晰切为三条模式轨道：
+在[修罗战场规则组（15条）](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-shura-boss)与名册[`ShuraIkusaba Boss System`](/ai-study/games/nioh3-demo/browser)中，可以看到本作将开放战场探索与Boss战清晰切为三条模式轨道：
 
 - 三态场域流转：脚本通过`IsOpenFieldMode`（开放战场）判定常规状态，进入区域精英/小Boss战切入`IsAreaBossMode`，推进至终局头目切入`IsLevelBossMode`；击破区域Boss后调用`SetClearAreaBoss`并经`ReturnOpenFieldMode`平滑退回开放地图，联机模式下同步广播`Online::MissionSyncShuraIkusabaClearAreaBoss`。
 - 场域坐标与生命周期：`CreateBoss`与`CreateGadget`负责实体与机关创建，`GetBossPlacementID`、`GetBossStageID`、`GetLevel`管理实例归属，`GetBossBattleStartBoxID`（开战触发盒）、`GetBossBattleWarpPos`（战前传送落位）与`GetLevelBossEntrancePos`（关卡终局Boss入口点）精准控制拉战与空气墙封锁，同时配对`PlayBossBGM`/`StopBossBGM`托管演出节拍。
-- 跨模式共享接口：对比名册中的[`Duel / Wave / Mugen Bosses`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-duel-wave)，单挑对决（`Duel::GetBossPlacementID`/`Duel::IsAliveBoss`）、波次混战（`WaveBattle::GetBossEnemyIDInNowWave`/`GetLastDefeatedEnemyID`）与无间狱/无限模式（`Mugen::IsAllMugenBossesDead`）均复用同一套PlacementID驱动的MissionScriptFunction编排范式。
+- 跨模式共享接口：对比名册中的[`Duel / Wave / Mugen Bosses`](/ai-study/games/nioh3-demo/browser)，单挑对决（`Duel::GetBossPlacementID`/`Duel::IsAliveBoss`）、波次混战（`WaveBattle::GetBossEnemyIDInNowWave`/`GetLastDefeatedEnemyID`）与无间狱/无限模式（`Mugen::IsAllMugenBossesDead`）均复用同一套PlacementID驱动的MissionScriptFunction编排范式。
 
 ### 2. `Chara::*`（89条）：24条拟态箱怪“貉”、探索灵兽感知与联机触发盒
 
 [`Chara::*`全量89条接口](/ai-study/games/nioh3-demo/browser?tab=rules&group=nioh3-chara-api)横跨特殊妖怪剧本、探索伴随感知、几何空间检测与联机触发四个切面：
 
-- 拟态宝箱怪“貉”（`Chara::Mujina::*`，24条专属接口，对应名册[`Chara::Mujina & Gadget::Nurikabe`](/ai-study/games/nioh3-demo/browser?tab=roster&roster=nioh3-mujina-nurikabe)）：这24条原语几乎完整还原了仁王标志性宝箱怪的全流程剧本机——开箱前先由`Create`/`IsAppearSomewhere`/`IsMujina`就位，玩家吹口哨时由`IsSuccessYubibueGesture`（口哨动作判定）直接逼其现身，否则由`WarpAndRequestActionTransMujina`、`RequestScenarioActionMujina`与`RequestEffectMujina`跳出宝箱；随后借助`Character::CopyEquipmentFromPlayerToEnemy`克隆玩家全套外观装备，再调用`TransformToShigurui`化身玩家镜像（配`GetShiguruiPos`/`RequestActionTransShigurui`/`RequestEffectShigurui`/`IsDeadShigurui`）；进入互动博弈阶段，貉通过`ShowGesture`做出指定动作、`IsNowGesture`与`CheckShiguruiGesture`校验玩家是否回敬了相同动作，并用`AddRecordAngerMujina`记录激怒次数；动作猜对则走`Escape`和平离场并通过`DropItemItemBox`/`DropItemTable`发奖，若玩家失误或直接出刀（`IsAttack`），便调用`SetAIActive`唤醒完整战斗AI直至`Dead`/`DeleteCharacter`。同类交互式墙妖“涂壁”也保留了`Gadget::Nurikabe::GetPlacementEnemyID`与`SetInitScenarioAction`的同源挂钩。
+- 拟态宝箱怪“貉”（`Chara::Mujina::*`，24条专属接口，对应名册[`Chara::Mujina & Gadget::Nurikabe`](/ai-study/games/nioh3-demo/browser)）：这24条原语几乎完整还原了仁王标志性宝箱怪的全流程剧本机——开箱前先由`Create`/`IsAppearSomewhere`/`IsMujina`就位，玩家吹口哨时由`IsSuccessYubibueGesture`（口哨动作判定）直接逼其现身，否则由`WarpAndRequestActionTransMujina`、`RequestScenarioActionMujina`与`RequestEffectMujina`跳出宝箱；随后借助`Character::CopyEquipmentFromPlayerToEnemy`克隆玩家全套外观装备，再调用`TransformToShigurui`化身玩家镜像（配`GetShiguruiPos`/`RequestActionTransShigurui`/`RequestEffectShigurui`/`IsDeadShigurui`）；进入互动博弈阶段，貉通过`ShowGesture`做出指定动作、`IsNowGesture`与`CheckShiguruiGesture`校验玩家是否回敬了相同动作，并用`AddRecordAngerMujina`记录激怒次数；动作猜对则走`Escape`和平离场并通过`DropItemItemBox`/`DropItemTable`发奖，若玩家失误或直接出刀（`IsAttack`），便调用`SetAIActive`唤醒完整战斗AI直至`Dead`/`DeleteCharacter`。同类交互式墙妖“涂壁”也保留了`Gadget::Nurikabe::GetPlacementEnemyID`与`SetInitScenarioAction`的同源挂钩。
 - 探索灵兽距离感知与听觉屏蔽：系统专门为木灵（`GetDiscoverDistanceKodama`、`IsExistKodama`）、魑魅（`GetDiscoverDistanceSudama`）、善擦猫妖（`GetDiscoverDistanceSunekosuri`）与商店NPC（`GetDiscoverDistanceShopNPC`）提供统一发现距离接口；战斗侧则有`DisableHearingInsideBox`（指定盒体区域内屏蔽敌人听觉，防止隔墙穿帮拉怪）、`GetLinkEnemyID`（同组敌群仇恨联动），以及极具和风城郭特色的`SetUpUguisuFloorFlagAICoopCharaInArea`（“莺声地板”踩踏响板AI协战区标记）。
 - 精确距离与联机几何触发器：距离查询同时备齐3D欧氏距、2D水平XZ距与免开方平方距（`GetPlayerLength`、`GetPlayerLengthXZ`、`GetNearestPlayerLength`、`GetNearestPlayerSquaredLength`），以及带/不带遮挡剔除的近距判别（`IsNearPlayer`、`IsNearPlayerXZ`、`IsNearPlayerWithoutShielding`、`IsNearPlayerXZWithoutShielding`）。区域触发细分为`Area`、`Box`、`Cylinder`、`PlacementBox`与`PlacementBoxGroup`五类空间体，并按联机角色与滞空状态精细切分——区分房主（`IsHostPlayerEnterCylinder`）、协战客机（`IsCoopPlayerEnterBox`/`PlacementBox`/`PlacementBoxGroup`）、召唤单位（`IsSummonCharacterEnterCylinder`），以及着地/非滞空约束（`IsPlayerEnterCylinderNotAir`、`IsSomeoneEnterAreaGround`/`BoxGround`/`CylinderGround`、`IsSomeoneLandingGroundNotAir`），避免联机多玩家进出或跳跃腾空时误触发Boss封门与AI激活。
 - 关卡动态调参与增益挂钩：保留`SetAIEventFlagForMission`、`SetMaxHpCoefficient`、`SetDropAmritaCoefficient`、`ExchangeEnemyDropID`与`GrantBuffPlayer`/`GrantSpaBuffPlayer`（温泉增益）等脚本接口，让关卡进度与多周目/联机人数可直接调制AI事件标志、血量倍率与掉落表。

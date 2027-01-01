@@ -157,12 +157,12 @@
     
 
     
-      [战斗姐妹`245态 · 14随机`](/ai-study/games/hollow-knight/browser?actor=GG_Mantis_Lords_V&tab=flow)
-      [伟大骨钉贤者 斯莱`202态 · 133主控`](/ai-study/games/hollow-knight/browser?actor=GG_Sly&tab=flow)
-      [骨钉大师 奥罗与马托`320态 · 双130主控`](/ai-study/games/hollow-knight/browser?actor=GG_Nailmasters&tab=flow)
-      [绘画大师 席奥`168态 · 81主控`](/ai-study/games/hollow-knight/browser?actor=GG_Painter&tab=flow)
-      [有翼诺斯克`104态 · 飞空变体`](/ai-study/games/hollow-knight/browser?actor=GG_Nosk_Hornet&tab=flow)
-      [剧团团长 格林`200态 · 105主控`](/ai-study/games/hollow-knight/browser?actor=GG_Grimm&tab=flow)
+      [战斗姐妹`245态 · 14随机`](/ai-study/games/hollow-knight/browser)
+      [伟大骨钉贤者 斯莱`202态 · 133主控`](/ai-study/games/hollow-knight/browser)
+      [骨钉大师 奥罗与马托`320态 · 双130主控`](/ai-study/games/hollow-knight/browser)
+      [绘画大师 席奥`168态 · 81主控`](/ai-study/games/hollow-knight/browser)
+      [有翼诺斯克`104态 · 飞空变体`](/ai-study/games/hollow-knight/browser)
+      [剧团团长 格林`200态 · 105主控`](/ai-study/games/hollow-knight/browser)
     
 
   
@@ -174,18 +174,18 @@
     
 
     
-      [失落近亲`163态 · 294剪辑`](/ai-study/games/hollow-knight/browser?actor=GG_Lost_Kin&tab=flow)
-      [失败冠军`191态 · 117主控`](/ai-study/games/hollow-knight/browser?actor=GG_Failed_Champion&tab=flow)
-      [灵魂暴君`156态 · 双阶段`](/ai-study/games/hollow-knight/browser?actor=GG_Soul_Tyrant&tab=flow)
-      [纯白防御者`172态 · 90主控`](/ai-study/games/hollow-knight/browser?actor=GG_White_Defender&tab=flow)
-      [灰色王子 左特`197态 · 17随机`](/ai-study/games/hollow-knight/browser?actor=GG_Grey_Prince_Zote&tab=flow)
-      [马科斯`105态 · 梦境战士`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Markoth&tab=flow)
-      [泽若`119态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Xero&tab=flow)
-      [胡长老`139态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Hu&tab=flow)
-      [加利安`110态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Galien&tab=flow)
-      [戈布`118态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Gorb&tab=flow)
-      [马尔穆`96态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_Marmu&tab=flow)
-      [无眼`111态`](/ai-study/games/hollow-knight/browser?actor=GG_Ghost_No_Eyes&tab=flow)
+      [失落近亲`163态 · 294剪辑`](/ai-study/games/hollow-knight/browser)
+      [失败冠军`191态 · 117主控`](/ai-study/games/hollow-knight/browser)
+      [灵魂暴君`156态 · 双阶段`](/ai-study/games/hollow-knight/browser)
+      [纯白防御者`172态 · 90主控`](/ai-study/games/hollow-knight/browser)
+      [灰色王子 左特`197态 · 17随机`](/ai-study/games/hollow-knight/browser)
+      [马科斯`105态 · 梦境战士`](/ai-study/games/hollow-knight/browser)
+      [泽若`119态`](/ai-study/games/hollow-knight/browser)
+      [胡长老`139态`](/ai-study/games/hollow-knight/browser)
+      [加利安`110态`](/ai-study/games/hollow-knight/browser)
+      [戈布`118态`](/ai-study/games/hollow-knight/browser)
+      [马尔穆`96态`](/ai-study/games/hollow-knight/browser)
+      [无眼`111态`](/ai-study/games/hollow-knight/browser)
     
 
   
@@ -197,11 +197,11 @@
     
 
     
-      [蜂巢骑士`149态 · 34判定盒`](/ai-study/games/hollow-knight/browser?actor=GG_Hive_Knight&tab=flow)
-      [叛徒领主`149态 · 61主控`](/ai-study/games/hollow-knight/browser?actor=GG_Traitor_Lord&tab=flow)
-      [灵魂战士`126态 · 圣所精英`](/ai-study/games/hollow-knight/browser?actor=GG_Mage_Knight&tab=flow)
-      [守望者骑士`146态 · 多体车轮`](/ai-study/games/hollow-knight/browser?actor=GG_Watcher_Knights&tab=flow)
-      [永恒苦痛 · 左特群战`350态 · 16随机`](/ai-study/games/hollow-knight/browser?actor=GG_Mighty_Zote&tab=flow)
+      [蜂巢骑士`149态 · 34判定盒`](/ai-study/games/hollow-knight/browser)
+      [叛徒领主`149态 · 61主控`](/ai-study/games/hollow-knight/browser)
+      [灵魂战士`126态 · 圣所精英`](/ai-study/games/hollow-knight/browser)
+      [守望者骑士`146态 · 多体车轮`](/ai-study/games/hollow-knight/browser)
+      [永恒苦痛 · 左特群战`350态 · 16随机`](/ai-study/games/hollow-knight/browser)
     
 
     其余22场诸神堂场景（无上辐光、梦魇格林、大黄蜂初/二战、螳螂领主、纯粹容器、残破容器、假骑士、灵魂大师、粪虫防御者、神明驯服者、收藏家、水晶/暴怒守卫、躁郁的毛里克、诺斯克、乌姆、奥波路波、吸虫之母、格鲁兹之母、大型苔藓冲锋者与反击蝇之王）均已全量入库，可在工作台顶栏45场Boss选择器中一键检索直达。
@@ -248,7 +248,7 @@
 
 ### 案例三：大黄蜂初战 vs 二战（`GG_Hornet_1` vs `GG_Hornet_2`）——单主控的立体迭代
 
-随着v1 `ActionData`完整解码，大黄蜂从苍绿之径初战（77态，[查看初战流图](/ai-study/games/hollow-knight/browser?actor=GG_Hornet_1&tab=flow)）到王国边缘二战（85态）的每一处数值、动画与选招权重变动都完全透明。Team Cherry没有重写状态机，而是沿用同一条`Idle → G Sphere? → Can Throw? → Move Choice A/B`主干，从五个维度把Boss推向更高强度（[对比二战参数表 →](/ai-study/games/hollow-knight/browser?actor=GG_Hornet_2&tab=params)）：
+随着v1 `ActionData`完整解码，大黄蜂从苍绿之径初战（77态，[查看初战流图](/ai-study/games/hollow-knight/browser)）到王国边缘二战（85态）的每一处数值、动画与选招权重变动都完全透明。Team Cherry没有重写状态机，而是沿用同一条`Idle → G Sphere? → Can Throw? → Move Choice A/B`主干，从五个维度把Boss推向更高强度（[对比二战参数表 →](/ai-study/games/hollow-knight/browser)）：
 
 | 维度 | 大黄蜂初战（`GG_Hornet_1` · 77态） | 大黄蜂二战（`GG_Hornet_2` · 85态） | 工程作用 |
 | --- | --- | --- | --- |
@@ -262,7 +262,7 @@
 
 - 场地边缘防投空门控（`Can Throw?`）：两战都在抽招前检查`$Self X`与`$Throw X L(22.51)` / `$Throw X R(30.16)`及玩家朝向——只有背靠场地一侧、面朝宽阔中场时才允许进入含`THROW`的`Move Choice A`，否则切入3招`Move Choice B`（`AIRDASH 0.33 / SPHERE A 0.33 / G DASH 0.34`，`max=[2,1,2]`、`missed=[5,7,5]`），彻底避免朝墙面甩针的蠢动作。
 - 二战专属格挡反击链：`Idle`的`EVADE`事件在二战不再直入后跳，而是先经过`Ev Or Counter`（`EVADE 0.5 / COUNTER 0.5`）。一旦选出`COUNTER`，`Counter Stance`维持`0.75s`架势；若玩家劈中触发`BLOCKED HIT`，瞬间向`$GameManager`发`FreezeMoment(0)`顿帧，连出`CA 1 → CA 2`两段反击并依次激活`Hit Counter 1` / `Hit Counter 2`（6顶点多边形判定）。
-- 刺球生成与防重叠算法：二战在`G Sphere?`（`SPHERE G 0.2 / FINISHED 0.8`，`max=[1,5]`）的`FINISHED`出口插入`Barb?`，仅当`$Can Barb`为真且场上`$Barbs < 5`时按`BARB 0.2 / FINISHED 0.8`（有意思的是直接复用了`$Ct G Sphere`与`$Ct Miss`计数器）进入`Barb Throw`，驱动10态子机`Barb Region::Spawn Barbs`在`18.85×5.2`区域内以`0.12s`间隔刷出3颗刺球，每颗都会校验与前一颗距离是否小于`$Min Distance = 3`并重试（计次超过`500`自动切一帧`Frame 2/3`防卡死），放完后广播`BARB READY`同时展开刺球判定。[在距离视图查看大黄蜂传感器区间 →](/ai-study/games/hollow-knight/browser?actor=GG_Hornet_2&tab=distance)
+- 刺球生成与防重叠算法：二战在`G Sphere?`（`SPHERE G 0.2 / FINISHED 0.8`，`max=[1,5]`）的`FINISHED`出口插入`Barb?`，仅当`$Can Barb`为真且场上`$Barbs < 5`时按`BARB 0.2 / FINISHED 0.8`（有意思的是直接复用了`$Ct G Sphere`与`$Ct Miss`计数器）进入`Barb Throw`，驱动10态子机`Barb Region::Spawn Barbs`在`18.85×5.2`区域内以`0.12s`间隔刷出3颗刺球，每颗都会校验与前一颗距离是否小于`$Min Distance = 3`并重试（计次超过`500`自动切一帧`Frame 2/3`防卡死），放完后广播`BARB READY`同时展开刺球判定。[在距离视图查看大黄蜂传感器区间 →](/ai-study/games/hollow-knight/browser)
 
 ### 案例四：螳螂领主（`GG_Mantis_Lords`）——中央节拍器驱动三姐妹合击
 
@@ -284,11 +284,11 @@
 
 ### 案例五：纯粹容器（`GG_Hollow_Knight`）——125态巨型单机与精准距离门控
 
-纯粹容器（Pure Vessel）是全神居最具代表性的高密度单体Boss主控之一（125个状态位列全作前五，仅次于斯莱133态、奥罗与马托双130态及假骑士128态），含151个变量与2条全局硬直抢占（`STUN` / `QUICK STUN`），同物体并行挂载9态`Dreamnail Reject`与11态`Stun Control`，再外挂`Dash Stab`与`Slash1/2/3`等判定子机（场景全量43机、快照13机）。v1参数全量补解后，可以看到它在阶段切线、权重演化与瞬移补位上的极高严谨度（[查看125态主控流图 →](/ai-study/games/hollow-knight/browser?actor=GG_Hollow_Knight&tab=flow)）：
+纯粹容器（Pure Vessel）是全神居最具代表性的高密度单体Boss主控之一（125个状态位列全作前五，仅次于斯莱133态、奥罗与马托双130态及假骑士128态），含151个变量与2条全局硬直抢占（`STUN` / `QUICK STUN`），同物体并行挂载9态`Dreamnail Reject`与11态`Stun Control`，再外挂`Dash Stab`与`Slash1/2/3`等判定子机（场景全量43机、快照13机）。v1参数全量补解后，可以看到它在阶段切线、权重演化与瞬移补位上的极高严谨度（[查看125态主控流图 →](/ai-study/games/hollow-knight/browser)）：
 
 #### 1. 藏在`Set Phase HP`里的真实三阶段切线（2/3与1/3血）
 
-查看`Set Phase HP`的动作栈会发现一个单靠变量名绝不会猜到的工程真相：原第1步`IntOperator($HP / 2 → $Half HP)`被设为`enabled: false`禁用，紧接着两条启用的运算实际执行的是`$Quarter HP = $HP / 3`与`$Half HP = $Quarter HP × 2`。也就是说，尽管变量沿用了空洞骑士原版的旧命名，纯粹容器在`Phase?`里真正的三阶段分界其实是66.7%（2/3血）与33.3%（1/3血），而非字面上的半血与四分之一血（[在源码页签核对Set Phase HP →](/ai-study/games/hollow-knight/browser?actor=GG_Hollow_Knight&tab=source)）。
+查看`Set Phase HP`的动作栈会发现一个单靠变量名绝不会猜到的工程真相：原第1步`IntOperator($HP / 2 → $Half HP)`被设为`enabled: false`禁用，紧接着两条启用的运算实际执行的是`$Quarter HP = $HP / 3`与`$Half HP = $Quarter HP × 2`。也就是说，尽管变量沿用了空洞骑士原版的旧命名，纯粹容器在`Phase?`里真正的三阶段分界其实是66.7%（2/3血）与33.3%（1/3血），而非字面上的半血与四分之一血（[在源码页签核对Set Phase HP →](/ai-study/games/hollow-knight/browser)）。
 
 #### 2. 三阶段`SendRandomEventV3`招式池演化
 
@@ -305,7 +305,7 @@
 
 #### 3. 选招后严格的距离门控 + 瞬移补位闭环
 
-不同于大黄蜂先测距再进招池，纯粹容器采用「先公平抽招，再按招式专属X轴距离窗决定原地出招还是瞬移改位」的策略（[在距离视图逐条核对阈值 →](/ai-study/games/hollow-knight/browser?actor=GG_Hollow_Knight&tab=distance)）：
+不同于大黄蜂先测距再进招池，纯粹容器采用「先公平抽招，再按招式专属X轴距离窗决定原地出招还是瞬移改位」的策略（[在距离视图逐条核对阈值 →](/ai-study/games/hollow-knight/browser)）：
 
 - `Slash Distance Check`：测得`$Distance > 12`即触发`TELE OUT`瞬移贴脸；否则直接挥出`Slash Speed = 30`的三连斩。
 - `Dash Distance Check`：要求玩家处于中距黄金带`10 ≤ $Distance ≤ 20`，过近（`< 10`）或过远（`> 20`）一律`TELE OUT`重排位置，再以`Dash Speed = 60`疾驰突刺。
@@ -318,7 +318,7 @@
 
 ## `tk2d`精灵动画帧事件与`DamageHero`2D判定盒
 
-全量45场神居Boss战共提取4913段`tk2dClips`（含63段带`eventFrames`剪辑、93个事件帧）与462个场景`hitboxes`（369个`DamageHero`静态判定盒：61个2血 / 289个1血 / 19个动态0血，加93个2D空间传感器）。下表以6大核心深度样本展示PlayMaker状态机与底层2D渲染/物理碰撞的精细耦合（[打开招式与判定页签查看逐招帧轴 →](/ai-study/games/hollow-knight/browser?actor=GG_Hollow_Knight&tab=moves)）：
+全量45场神居Boss战共提取4913段`tk2dClips`（含63段带`eventFrames`剪辑、93个事件帧）与462个场景`hitboxes`（369个`DamageHero`静态判定盒：61个2血 / 289个1血 / 19个动态0血，加93个2D空间传感器）。下表以6大核心深度样本展示PlayMaker状态机与底层2D渲染/物理碰撞的精细耦合（[打开招式与判定页签查看逐招帧轴 →](/ai-study/games/hollow-knight/browser)）：
 
 | 场景（Boss） | `tk2dClips` | 含`eventFrames`剪辑 | `DamageHero`静态判定盒（2血 / 1血 / 0血动态） | 空间传感器`sensor` |
 | --- | --- | --- | --- | --- |

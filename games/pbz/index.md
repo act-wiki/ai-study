@@ -245,16 +245,16 @@
 
 | 敌种与官方译名（直达工作台） | 解码BT / 策略配置 | 解析GAS技能 / 权重 / 距离判定 | 架构特点与实测亮点 |
 | --- | --- | --- | --- |
-| [`035_HuaShan` 华山剑阵 / 大师兄系](/ai-study/games/pbz/browser?actor=035_HuaShan&tab=flow) | `194 BT` / `2 策略` | `149 技能` · `158 权重` · `29 距` | 全库体量之最，涵盖白/蓝/红/双剑多色派系群战协同与`AIStrategyConfig_HuaShan_TwinSword` |
+| [`035_HuaShan` 华山剑阵 / 大师兄系](/ai-study/games/pbz/browser) | `194 BT` / `2 策略` | `149 技能` · `158 权重` · `29 距` | 全库体量之最，涵盖白/蓝/红/双剑多色派系群战协同与`AIStrategyConfig_HuaShan_TwinSword` |
 | [`067_MoTian` 暗魔天堡之主：魔渊](/ai-study/games/pbz/browser?actor=067_MoTian&tab=flow) | `93 BT` / `5 策略` | `48 技能` · `611 权重` · `175 距` | 顶级主线Boss标杆：5套策略配置（含`LongZhu_01–04`龙柱变体）、611处实测权重与完整快慢择/柱子择/反蹭刀树 |
-| [`069_GuiChai_Red` 鬼差队长：火流星](/ai-study/games/pbz/browser?actor=069_GuiChai_Red&tab=flow) | `71 BT` / `1 策略` | `55 技能` · `89 权重` · `34 距` | 含双刃鬼差召唤、反蓄力与动态闪避，二阶段独立拆为[`075_GuiChai_Red_P2`](/ai-study/games/pbz/browser?actor=075_GuiChai_Red_P2&tab=flow) |
+| [`069_GuiChai_Red` 鬼差队长：火流星](/ai-study/games/pbz/browser) | `71 BT` / `1 策略` | `55 技能` · `89 权重` · `34 距` | 含双刃鬼差召唤、反蓄力与动态闪避，二阶段独立拆为[`075_GuiChai_Red_P2`](/ai-study/games/pbz/browser) |
 | [`043_Scavenger` 活人偶清道夫](/ai-study/games/pbz/browser?actor=043_Scavenger&tab=flow) | `50 BT` / `0 策略` | `65 技能` · `105 权重` · `66 距` | 实机首战核心Boss，含专属立回模板树与P2狂攻行为簇，66处距离判定覆盖贴身至中远距 |
-| [`077_LengTu` 梦差：冷荼](/ai-study/games/pbz/browser?actor=077_LengTu&tab=flow) | `45 BT` / `0 策略` | `54 技能` · `222 权重` · `49 距` | 多阶段召唤型大Boss，222处实测权重覆盖假闪避、反靠近与P5终战行为树 |
-| [`047_LeiDang` “虎炮”：雷当](/ai-study/games/pbz/browser?actor=047_LeiDang&tab=flow) | `37 BT` / `1 策略` | `42 技能` · `151 权重` · `30 距` | 格斗命名最规范的模板Boss，P2断臂拆为[`050_LeiDang_P2`](/ai-study/games/pbz/browser?actor=050_LeiDang_P2&tab=flow)并单设高难`NightMare/`行为树池 |
-| [`060_GuiChai_Yellow` 鬼差高手（双钩·陌刀）](/ai-study/games/pbz/browser?actor=060_GuiChai_Yellow&tab=flow) | `37 BT` / `1 策略` | `49 技能` · `84 权重` · `23 距` | 双武备并行且显式分设`Normal/`与`NightMare/`高难独立BT池 |
-| [`054_ZuoShang` “组织”冥主：左殇](/ai-study/games/pbz/browser?actor=054_ZuoShang&tab=flow) | `33 BT` / `1 策略` | `37 技能` · `151 权重` · `42 距` | 系列宿敌：151处权重、3套超必杀、`AllIn`直连取消窗，二阶段独立拆为[`076_ZuoShang_P2`](/ai-study/games/pbz/browser?actor=076_ZuoShang_P2&tab=flow) |
+| [`077_LengTu` 梦差：冷荼](/ai-study/games/pbz/browser) | `45 BT` / `0 策略` | `54 技能` · `222 权重` · `49 距` | 多阶段召唤型大Boss，222处实测权重覆盖假闪避、反靠近与P5终战行为树 |
+| [`047_LeiDang` “虎炮”：雷当](/ai-study/games/pbz/browser) | `37 BT` / `1 策略` | `42 技能` · `151 权重` · `30 距` | 格斗命名最规范的模板Boss，P2断臂拆为[`050_LeiDang_P2`](/ai-study/games/pbz/browser)并单设高难`NightMare/`行为树池 |
+| [`060_GuiChai_Yellow` 鬼差高手（双钩·陌刀）](/ai-study/games/pbz/browser) | `37 BT` / `1 策略` | `49 技能` · `84 权重` · `23 距` | 双武备并行且显式分设`Normal/`与`NightMare/`高难独立BT池 |
+| [`054_ZuoShang` “组织”冥主：左殇](/ai-study/games/pbz/browser?actor=054_ZuoShang&tab=flow) | `33 BT` / `1 策略` | `37 技能` · `151 权重` · `42 距` | 系列宿敌：151处权重、3套超必杀、`AllIn`直连取消窗，二阶段独立拆为[`076_ZuoShang_P2`](/ai-study/games/pbz/browser) |
 
-此外工作台还独立收录了[`000_SGameAI_Shared`](/ai-study/games/pbz/browser?actor=000_SGameAI_Shared&tab=flow)（引擎级共享巡逻/待机/转身/群战子树）与[`999_Shared_Prototypes`](/ai-study/games/pbz/browser?actor=999_Shared_Prototypes&tab=flow)（跨怪复用的Shimmy晃动试探与通用格斗模板树），完整覆盖从全局框架到单体Boss的全部决策链路。
+此外工作台还独立收录了[`000_SGameAI_Shared`](/ai-study/games/pbz/browser)（引擎级共享巡逻/待机/转身/群战子树）与[`999_Shared_Prototypes`](/ai-study/games/pbz/browser)（跨怪复用的Shimmy晃动试探与通用格斗模板树），完整覆盖从全局框架到单体Boss的全部决策链路。
 
 ## 边界说明与诚实口径
 

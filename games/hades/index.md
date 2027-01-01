@@ -82,15 +82,15 @@
     
 
     
-      <b>①</b> `ForcedWeaponInterrupt` 搭档截胡
+      ① `ForcedWeaponInterrupt` 搭档截胡
       →
-      <b>②</b> `ChainedWeapon` 单步派生
+      ② `ChainedWeapon` 单步派生
       →
-      <b>③</b> `WeaponCombo` 固定序列
+      ③ `WeaponCombo` 固定序列
       →
-      <b>④</b> `Forced` 必出池
+      ④ `Forced` 必出池
       →
-      <b>⑤</b> `Eligible` 均匀随机
+      ⑤ `Eligible` 均匀随机
     
 
     全套战斗无浮点权重表：用出手次数历史（`MinAttacksBetweenUse`/`MaxConsecutiveUses`）防复读，用`WeaponOptions`数组重复项表达整数频率。
@@ -249,9 +249,9 @@
 
 把补齐后的33个Lua函数放到全Boss阵营对照，可以看到《Hades》如何用同一套`StagedAI` + `AttackerAI`骨架派生出风格迥异的关底战：
 
-- 忒修斯与阿斯忒里俄斯（[Theseus2 EM3战车](/ai-study/games/hades/browser?actor=Theseus2&tab=flow&em=1) / [Minotaur2 EM3装甲](/ai-study/games/hades/browser?actor=Minotaur2&tab=flow&em=1)）：双Boss经`ComboPartnerName`绑定，一方阵亡触发`EnrageOnDeath`延迟`1.0s`狂暴；常规合体技`MinotaurTheseusSlam_Theseus`直接向牛头人写入`ForcedWeaponInterrupt = "MinotaurTheseusSlam_Minotaur"`，自己原地等待`6s`汇合引爆。忒修斯半血后切入`TheseusGodAI`（`EnemyAI.lua` L3972–L3994）召唤开场抽中的奥林匹斯神明放出Wrath大招并挂后台Passive；EM3则直接替换为`Theseus2`（12000 HP，阶段1运行双协程`TheseusChariotAI` L2207–L2267边飙车边投弹，33%血触发`TheseusChariotDismount` `EventPresentation.lua` L3083–L3117炸车步战）与`Minotaur2`（16000 HP，半血经`MinotaurFinalStageTransition` `RoomEvents.lua` L1902–L1912切入强化跳劈与装甲冲锋）。
-- 骸骨九头蛇（[HydraHeadImmortal EM2流图](/ai-study/games/hades/browser?actor=HydraHeadImmortal&tab=flow&em=1)）：开场由`PickHydraVariant`（L4560–L4582）从熔岩、砸地、召唤、震荡波4种主头变体中抽取其一，并按互斥表裁剪侧头组合；其5段`AIStages`在66%与33%血线调用`HydraStageTransition`（`EventPresentation.lua` L3048–L3075）开启`NewVulnerability = false`无敌护盾并等待`AIEndWithSpawnedEncounter`侧头清场；EM2经`PactDataStage`把阶段4转场覆写为`HydraFinalStageTransition`（L3077–L3081）断颈脱缰，换装`HydraLungeUntethered`（`MinPlayerDistance = 350px`、`AIAttackDistance = 950px`）与`HydraSlamUntethered`（`MaxPlayerDistance = 800px`）全场追击。
-- 复仇女神三姐妹与卡戎（[Harpy2 阿勒克图](/ai-study/games/hades/browser?actor=Harpy2&tab=flow) · [Harpy3 提西福涅](/ai-study/games/hades/browser?actor=Harpy3&tab=flow) · [Charon 卡戎距离带](/ai-study/games/hades/browser?actor=Charon&tab=distance)）：EM1启用独立隐形单位`HarpySupportUnit`运行`HarpySupportAI`（L4026–L4063），每`5.0–6.5s`闪现释放姐妹援护技；二姐阿勒克图靠后台协程`HandleHarpyRage`（L3786–L3804）、招式`HarpyBuildRage`（L3854–L3898）与终局线程`EnrageHarpyPermanent`（L3900–L3905）组成完整怒气爆发闭环；三姐提西福涅在每次`BossStageTransition`时并发`Harpy3MapTransition`（`RoomPresentation.lua` L5160–L5266）熄灯换场逐段缩圈；隐匿Boss卡戎（16500 HP）则用`CharonGhostCharge`（L4552–L4558）轮流唤醒隐形发射源拼出幽灵弹幕墙，并在血量归零时由`CharonFightEndPresentation`（`EventPresentation.lua` L2118–L2194）清屏收尾交还商店交互态。
+- 忒修斯与阿斯忒里俄斯（[Theseus2 EM3战车](/ai-study/games/hades/browser) / [Minotaur2 EM3装甲](/ai-study/games/hades/browser)）：双Boss经`ComboPartnerName`绑定，一方阵亡触发`EnrageOnDeath`延迟`1.0s`狂暴；常规合体技`MinotaurTheseusSlam_Theseus`直接向牛头人写入`ForcedWeaponInterrupt = "MinotaurTheseusSlam_Minotaur"`，自己原地等待`6s`汇合引爆。忒修斯半血后切入`TheseusGodAI`（`EnemyAI.lua` L3972–L3994）召唤开场抽中的奥林匹斯神明放出Wrath大招并挂后台Passive；EM3则直接替换为`Theseus2`（12000 HP，阶段1运行双协程`TheseusChariotAI` L2207–L2267边飙车边投弹，33%血触发`TheseusChariotDismount` `EventPresentation.lua` L3083–L3117炸车步战）与`Minotaur2`（16000 HP，半血经`MinotaurFinalStageTransition` `RoomEvents.lua` L1902–L1912切入强化跳劈与装甲冲锋）。
+- 骸骨九头蛇（[HydraHeadImmortal EM2流图](/ai-study/games/hades/browser)）：开场由`PickHydraVariant`（L4560–L4582）从熔岩、砸地、召唤、震荡波4种主头变体中抽取其一，并按互斥表裁剪侧头组合；其5段`AIStages`在66%与33%血线调用`HydraStageTransition`（`EventPresentation.lua` L3048–L3075）开启`NewVulnerability = false`无敌护盾并等待`AIEndWithSpawnedEncounter`侧头清场；EM2经`PactDataStage`把阶段4转场覆写为`HydraFinalStageTransition`（L3077–L3081）断颈脱缰，换装`HydraLungeUntethered`（`MinPlayerDistance = 350px`、`AIAttackDistance = 950px`）与`HydraSlamUntethered`（`MaxPlayerDistance = 800px`）全场追击。
+- 复仇女神三姐妹与卡戎（[Harpy2 阿勒克图](/ai-study/games/hades/browser) · [Harpy3 提西福涅](/ai-study/games/hades/browser) · [Charon 卡戎距离带](/ai-study/games/hades/browser)）：EM1启用独立隐形单位`HarpySupportUnit`运行`HarpySupportAI`（L4026–L4063），每`5.0–6.5s`闪现释放姐妹援护技；二姐阿勒克图靠后台协程`HandleHarpyRage`（L3786–L3804）、招式`HarpyBuildRage`（L3854–L3898）与终局线程`EnrageHarpyPermanent`（L3900–L3905）组成完整怒气爆发闭环；三姐提西福涅在每次`BossStageTransition`时并发`Harpy3MapTransition`（`RoomPresentation.lua` L5160–L5266）熄灯换场逐段缩圈；隐匿Boss卡戎（16500 HP）则用`CharonGhostCharge`（L4552–L4558）轮流唤醒隐形发射源拼出幽灵弹幕墙，并在血量归零时由`CharonFightEndPresentation`（`EventPresentation.lua` L2118–L2194）清屏收尾交还商店交互态。
 
 ### 区域小Boss与四大地图精英：非多阶段「攻击决策流图」
 
@@ -261,14 +261,14 @@
 
 | 代表单位（点击直达决策流图） | 区域与定位 | 血量与协程 | 选招规则与核心招式机制（核自`snapshot.json`） |
 | --- | --- | --- | --- |
-| [邪恶伏击者（`WretchAssassinMiniboss`）](/ai-study/games/hades/browser?actor=WretchAssassinMiniboss&tab=flow) | 塔尔塔罗斯 · 小Boss | `300 HP` · `AggroAI` | 2招循环：`WretchAssassinStab`前摇`0.1s`执行`TeleportBehindTarget`背刺闪现（`MinAttacksBetweenUse = 2`、冲量`400`、伤害`8`），配`WretchAssassinRanged`（`1200px`）与`EnemyHandleInvisibleAttack`出刀现形 |
-| [末日巨岩（`HeavyRangedSplitterMiniboss`）](/ai-study/games/hades/browser?actor=HeavyRangedSplitterMiniboss&tab=flow) | 塔尔塔罗斯 · 小Boss | `850 HP` · `AggroAI` | 单招`HeavyRangedWeaponSplitter`借`MoveToRandomSpawnPoint`（`400–9999px`）满场随机换锚点，`AIAttackDistance = 50px`就位后持续`3.75s`发射`3000px`分裂光束 |
-| [超级地狱传道者（`SpreadShotUnitMiniboss`）](/ai-study/games/hades/browser?actor=SpreadShotUnitMiniboss&tab=flow) | 水仙平原 · 小Boss | `425 HP` · `AggroAI` | `SelectWeapon`均匀抽取`SpreadShotMinibossRadial`/`Cone`/`Cross`三系弹幕（`1600px`、伤害`5`），用`MaxAttackers = 3`控同屏攻势 |
-| [虚无宝石（`ShieldRangedMiniBoss`）](/ai-study/games/hades/browser?actor=ShieldRangedMiniBoss&tab=flow) | 至福乐土 · 小Boss | `1200 HP` · `AggroAI` | `TargetFriends = true`叠加`FireWeaponAtSelf = true`与`IgnoreSelfType = true`，贴近友军`300px`内施放`ShieldAlliesAoELarge`（半径`875px`群盾） |
-| [超级萨提尔教众（`SatyrRangedMiniboss`）](/ai-study/games/hades/browser?actor=SatyrRangedMiniboss&tab=flow) | 冥河神庙 · 小Boss | `1300 HP` · `AggroAI` | `PreAttackDashChance = 1.0`保证每次开火前必接`SatyrDash`（`350px`闪避），随即连射`SatyrMinigun`高速毒镖（弹速`2000`、射程`2000px`） |
-| [鼠兽之王（`CrawlerMiniBoss`）](/ai-study/games/hades/browser?actor=CrawlerMiniBoss&tab=flow) | 冥河神庙 · 隐藏小Boss | `12000 HP` · `AttackerAI` | 沿用1 HP常规爬虫骨架拉满血量，以`2×CrawlerRushMiniBoss` + `CrawlerSpawns` + `CrawlerReburrow`重数池驱动高频冲撞、召兵与钻地 |
-| [长矛手（精英）（`ShadeSpearUnitElite`）](/ai-study/games/hades/browser?actor=ShadeSpearUnitElite&tab=flow) | 至福乐土 · 精英怪 | `850 HP` · `AggroAI` | `ShadeSpearThrust → Thrust2 → Thrust3`三级`ChainedWeapon`突刺连段（前摇递减`0.5 → 0.3 → 0.15s`、射程`450px`、伤害`15`），远距`≥300px`配`ShadeSpearLeap`长距跃击（冲量`1950`） |
-| [护盾兵（精英）（`ShadeShieldUnitElite`）](/ai-study/games/hades/browser?actor=ShadeShieldUnitElite&tab=flow) | 至福乐土 · 精英怪 | `650 HP` · `AggroAI` | `ShadeShieldMeleeElite`（冲量`2100`）必派生`ShadeShieldSpin`（`350px`旋风盾击），并与`ShadeHunkerDownElite`（`2.5s`举盾反击、`1100px`）交替压迫 |
+| [邪恶伏击者（`WretchAssassinMiniboss`）](/ai-study/games/hades/browser) | 塔尔塔罗斯 · 小Boss | `300 HP` · `AggroAI` | 2招循环：`WretchAssassinStab`前摇`0.1s`执行`TeleportBehindTarget`背刺闪现（`MinAttacksBetweenUse = 2`、冲量`400`、伤害`8`），配`WretchAssassinRanged`（`1200px`）与`EnemyHandleInvisibleAttack`出刀现形 |
+| [末日巨岩（`HeavyRangedSplitterMiniboss`）](/ai-study/games/hades/browser) | 塔尔塔罗斯 · 小Boss | `850 HP` · `AggroAI` | 单招`HeavyRangedWeaponSplitter`借`MoveToRandomSpawnPoint`（`400–9999px`）满场随机换锚点，`AIAttackDistance = 50px`就位后持续`3.75s`发射`3000px`分裂光束 |
+| [超级地狱传道者（`SpreadShotUnitMiniboss`）](/ai-study/games/hades/browser) | 水仙平原 · 小Boss | `425 HP` · `AggroAI` | `SelectWeapon`均匀抽取`SpreadShotMinibossRadial`/`Cone`/`Cross`三系弹幕（`1600px`、伤害`5`），用`MaxAttackers = 3`控同屏攻势 |
+| [虚无宝石（`ShieldRangedMiniBoss`）](/ai-study/games/hades/browser) | 至福乐土 · 小Boss | `1200 HP` · `AggroAI` | `TargetFriends = true`叠加`FireWeaponAtSelf = true`与`IgnoreSelfType = true`，贴近友军`300px`内施放`ShieldAlliesAoELarge`（半径`875px`群盾） |
+| [超级萨提尔教众（`SatyrRangedMiniboss`）](/ai-study/games/hades/browser) | 冥河神庙 · 小Boss | `1300 HP` · `AggroAI` | `PreAttackDashChance = 1.0`保证每次开火前必接`SatyrDash`（`350px`闪避），随即连射`SatyrMinigun`高速毒镖（弹速`2000`、射程`2000px`） |
+| [鼠兽之王（`CrawlerMiniBoss`）](/ai-study/games/hades/browser) | 冥河神庙 · 隐藏小Boss | `12000 HP` · `AttackerAI` | 沿用1 HP常规爬虫骨架拉满血量，以`2×CrawlerRushMiniBoss` + `CrawlerSpawns` + `CrawlerReburrow`重数池驱动高频冲撞、召兵与钻地 |
+| [长矛手（精英）（`ShadeSpearUnitElite`）](/ai-study/games/hades/browser) | 至福乐土 · 精英怪 | `850 HP` · `AggroAI` | `ShadeSpearThrust → Thrust2 → Thrust3`三级`ChainedWeapon`突刺连段（前摇递减`0.5 → 0.3 → 0.15s`、射程`450px`、伤害`15`），远距`≥300px`配`ShadeSpearLeap`长距跃击（冲量`1950`） |
+| [护盾兵（精英）（`ShadeShieldUnitElite`）](/ai-study/games/hades/browser) | 至福乐土 · 精英怪 | `650 HP` · `AggroAI` | `ShadeShieldMeleeElite`（冲量`2100`）必派生`ShadeShieldSpin`（`350px`旋风盾击），并与`ShadeHunkerDownElite`（`2.5s`举盾反击、`1100px`）交替压迫 |
 
 ## 边界说明与诚实口径
 

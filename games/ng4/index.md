@@ -39,51 +39,31 @@
 
   
     
-      [L1
-          实体行为与优先级层
-          4,187符号 · 91份BT_PC/TA
-        
-        BehaviorComponent / BehaviorPriority + BT_PC*(47) & BT_TA*(44)
-        全员继承`BehaviorAppBaseImpl`，按`BehaviorPriority`仲裁帧级抢占；涵盖`BehaviorEnemyBreakParts`断肢与Boss战场动态地形组件。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l1)
+      [L1 · 实体行为与优先级层 · 4,187符号 · 91份BT_PC/TA · BehaviorComponent / BehaviorPriority + BT_PC*(47) & BT_TA*(44) · 全员继承`BehaviorAppBaseImpl`，按`BehaviorPriority`仲裁帧级抢占；涵盖`BehaviorEnemyBreakParts`断肢与Boss战场动态地形组件。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l1)
       
         
         读写黑板状态并按优先级派发动作/阶段切换
         ↓
       
 
-      [L2
-          黑板信号闭环层
-          19条核心符号
-        
-        app::BlackboardManager ↔ BlackBoardActionTrigger / Execute
-        每帧维护全局与个体战斗信号，键值变更瞬间唤醒触发器并经`BlackboardActionExecuteComponent`落地切招或防反。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l2)
+      [L2 · 黑板信号闭环层 · 19条核心符号 · app::BlackboardManager ↔ BlackBoardActionTrigger / Execute · 每帧维护全局与个体战斗信号，键值变更瞬间唤醒触发器并经`BlackboardActionExecuteComponent`落地切招或防反。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l2)
       
         
         触发DataSheet事件流与强类型动作参数查表
         ↓
       
 
-      [L3
-          强类型数据表与事件层
-          345 DataSheet · 103 Schema · 235 AssetTable
-        
-        pt::framework::DataSheetResource + DataSheetEventExecutorComponent
-        `TableSchema.bin`与`TableRecord/Dev.bin`严格1:1:1配对，驱动`ActionParam`、关卡刷怪与`SETRTN_BOSS_2ND_MODE`转阶段。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l3)
+      [L3 · 强类型数据表与事件层 · 345 DataSheet · 103 Schema · 235 AssetTable · pt::framework::DataSheetResource + DataSheetEventExecutorComponent · `TableSchema.bin`与`TableRecord/Dev.bin`严格1:1:1配对，驱动`ActionParam`、关卡刷怪与`SETRTN_BOSS_2ND_MODE`转阶段。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l3)
       
         
         绑定骨骼动画与精确帧窗时间轴
         ↓
       
 
-      [L4
-          高密度时间轴序列轨道层
-          15,175 track · 14,553 mot · 9,461 group
-        
-        sequence_track.bin + animdata.mot + groupdata.bin
-        以`BeginTime`/`EndTime`/`InvokeOnce`/`WorkType`/`Reset`精确控帧，承载招式判定、取消窗、断肢处决与敌群波次。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l4)
+      [L4 · 高密度时间轴序列轨道层 · 15,175 track · 14,553 mot · 9,461 group · sequence_track.bin + animdata.mot + groupdata.bin · 以`BeginTime`/`EndTime`/`InvokeOnce`/`WorkType`/`Reset`精确控帧，承载招式判定、取消窗、断肢处决与敌群波次。](/ai-study/games/ng4/browser?tab=flow&mode=arch&layer=ng4-l4)
     
 
-    <aside class="ngArchSide" aria-label="序列反向信号闭环与未压缩Config实测落点">
+    
       
         
           
@@ -159,7 +139,8 @@
 
       
 
-    </aside>
+    
+
   
 
 ### 1. 扁平化行为组件与91份`BT_PC*`/`BT_TA*`双轨行为表
@@ -214,17 +195,17 @@
 | [`PL0000`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-pl0000) | 主角 / 镜像Boss | 421 / 20 | 无`BT_PC/TA` | 含`PL0000_BOSS`、`Pl0000Boss_ChargeMove`、`Pl0000Impl`与`Pl0000WeaponAssetTable`，主角模组直复用于人形镜像对决 |
 | [`PL0500`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-pl0500) | 隼龙 / `RyuBoss` | 302 / 4 | 无`BT_PC/TA` | 含`PL0500_BOSS`、`Shrine2-4_RyuBoss_Spawner`、`Pl0500WeaponAssetTable`及火/暗/凤/风四系忍法（`Ninpo_Fire/Drak/Phoenix/Wind`） |
 | [`EM1500`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1500) | 多阶段破坏巨型Boss | 99（敌方第一）/ 10 | 6（4 PC + 2 TA，含2份`_L`） | `Em1500LoopBodyCtrl`、`BuildBreakLightning`、`SK_build_BossGround_PH1/PH2_Before_a00_phasechange`两阶段破坏战场切换及横纵火息/侧眼激光 |
-| [`EM0700`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0700) | 多机械臂重装Boss | 72 / 40 | 3（1 PC + 2 TA，含1份`_L`） | 独立控制`ArmA`/`ArmB`/`ArmC`/`ArmAll`四组臂部组件，协同3路`Laser`、`Missile`与多型`Bomb`饱和压制 |
-| [`EM1000`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1000) | 九尾狐 / 妖伞Boss | 57 / 2 | 5（3 PC + 2 TA，含1份`_L`） | `EM1000_FOX`、`Em1000TreeImpl`地形妖树、`Umbrella_Guard`伞防、`MistZone`迷雾区与`TailCatch`/`FoxBomb` |
-| [`EM1600`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1600) | 力量/速度双模式Boss | 55 / 2 | 3（3 PC + 0 TA） | 显式拆分`EM1600_POWER`与`EM1600_SPEED`双姿态，配`BladeTrap`/`BombTrap`刃阵陷阱与`WarpCombo1–3`瞬移连段 |
-| [`EM1200`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1200) | 地狱鲨鱼Boss | 47 / 1 | 4（2 PC + 2 TA，含1份`_L`） | 对应`ClubAndHell3-3_SharkBoss_Spawner`，具备`CallFish`召鱼群、`BiteCatch`咬投、`SharkBossPhase2`与`enter_hellgate` |
-| [`EM1400`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1400) | 暗影/旧式双态Boss | 38 / 1 | 4（3 PC + 1 TA） | 含`EM1400_OLD`与`EM1400_SHADOW`变体及重力球/牵引/10m与20m重力弹；周边另细拆出`EM1410–EM1460`共10组BT子号段 |
-| [`EM1100`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1100) | 天狗Boss | 35 / 3 | 3（2 PC + 1 TA） | 对应`Shrine2-4_TenguBoss_Spawner`，含`FlyMode`/`FlyModeEnd`空地切换、`Phase2_Start`、`Funnel`浮游刃与`WingShot` |
-| [`EM1300`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em1300) | 二阶段远程斩击Boss | 20 / 5 | 6（4 PC + 2 TA，含2份`_L`） | 符号精炼但行为表满配6张，含`2ND_MODE_Start`、`Phase2_Ranged_Slash`与转阶段演出`Mvt_Phasechange_Frame_Break_Cine` |
-| [`EM0800`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0800) | 三武器切形态精英 | 18 / 11 | 6（4 PC + 2 TA，含2份`_L`） | 具备完整`hammer`/`sword`/`whip_modechange_st/lp/ed`三武器切态与`em0800_phasechange`，行为表密度与终极Boss持平 |
-| [`EM0900`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0900) | 陷阱机械Boss | 12 / 4 | 5（3 PC + 2 TA，含1份`_L`） | 含`EM0900_BOSS`、`SETRTN_EM0900_BOSS_APPEAR`、`BladeTrap`/`BombTrap`、`Machinegun`与`EnergyCannon` |
+| [`EM0700`](/ai-study/games/ng4/browser) | 多机械臂重装Boss | 72 / 40 | 3（1 PC + 2 TA，含1份`_L`） | 独立控制`ArmA`/`ArmB`/`ArmC`/`ArmAll`四组臂部组件，协同3路`Laser`、`Missile`与多型`Bomb`饱和压制 |
+| [`EM1000`](/ai-study/games/ng4/browser) | 九尾狐 / 妖伞Boss | 57 / 2 | 5（3 PC + 2 TA，含1份`_L`） | `EM1000_FOX`、`Em1000TreeImpl`地形妖树、`Umbrella_Guard`伞防、`MistZone`迷雾区与`TailCatch`/`FoxBomb` |
+| [`EM1600`](/ai-study/games/ng4/browser) | 力量/速度双模式Boss | 55 / 2 | 3（3 PC + 0 TA） | 显式拆分`EM1600_POWER`与`EM1600_SPEED`双姿态，配`BladeTrap`/`BombTrap`刃阵陷阱与`WarpCombo1–3`瞬移连段 |
+| [`EM1200`](/ai-study/games/ng4/browser) | 地狱鲨鱼Boss | 47 / 1 | 4（2 PC + 2 TA，含1份`_L`） | 对应`ClubAndHell3-3_SharkBoss_Spawner`，具备`CallFish`召鱼群、`BiteCatch`咬投、`SharkBossPhase2`与`enter_hellgate` |
+| [`EM1400`](/ai-study/games/ng4/browser) | 暗影/旧式双态Boss | 38 / 1 | 4（3 PC + 1 TA） | 含`EM1400_OLD`与`EM1400_SHADOW`变体及重力球/牵引/10m与20m重力弹；周边另细拆出`EM1410–EM1460`共10组BT子号段 |
+| [`EM1100`](/ai-study/games/ng4/browser) | 天狗Boss | 35 / 3 | 3（2 PC + 1 TA） | 对应`Shrine2-4_TenguBoss_Spawner`，含`FlyMode`/`FlyModeEnd`空地切换、`Phase2_Start`、`Funnel`浮游刃与`WingShot` |
+| [`EM1300`](/ai-study/games/ng4/browser) | 二阶段远程斩击Boss | 20 / 5 | 6（4 PC + 2 TA，含2份`_L`） | 符号精炼但行为表满配6张，含`2ND_MODE_Start`、`Phase2_Ranged_Slash`与转阶段演出`Mvt_Phasechange_Frame_Break_Cine` |
+| [`EM0800`](/ai-study/games/ng4/browser) | 三武器切形态精英 | 18 / 11 | 6（4 PC + 2 TA，含2份`_L`） | 具备完整`hammer`/`sword`/`whip_modechange_st/lp/ed`三武器切态与`em0800_phasechange`，行为表密度与终极Boss持平 |
+| [`EM0900`](/ai-study/games/ng4/browser) | 陷阱机械Boss | 12 / 4 | 5（3 PC + 2 TA，含1份`_L`） | 含`EM0900_BOSS`、`SETRTN_EM0900_BOSS_APPEAR`、`BladeTrap`/`BombTrap`、`Machinegun`与`EnergyCannon` |
 
-常规与精英梯队同样体现出清晰的分层复用：标准武装敌兵家族[`EM0000`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0000)（66符号 / 4份`BT_TA`）单靠一个大号段覆盖长刀、步枪、导弹与飞行步枪（`FLY_RIFLE`）及强敌变体；精英[`EM0520`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0520)（51符号）扩展出`_2`至`_5`及`SHADOW`多体暗影分身与居合次元斩；炮塔载具精英[`EM0410`](/ai-study/games/ng4/browser?tab=roster&roster=ng4-em0410)（41符号 / 1份`BT_TA`）专职`TurnFort`/`TurnLaser`/`BigLaser`旋转火力网。
+常规与精英梯队同样体现出清晰的分层复用：标准武装敌兵家族[`EM0000`](/ai-study/games/ng4/browser)（66符号 / 4份`BT_TA`）单靠一个大号段覆盖长刀、步枪、导弹与飞行步枪（`FLY_RIFLE`）及强敌变体；精英[`EM0520`](/ai-study/games/ng4/browser)（51符号）扩展出`_2`至`_5`及`SHADOW`多体暗影分身与居合次元斩；炮塔载具精英[`EM0410`](/ai-study/games/ng4/browser)（41符号 / 1份`BT_TA`）专职`TurnFort`/`TurnLaser`/`BigLaser`旋转火力网。
 
 在关卡宏观编排侧（见[关卡与试炼清单](/ai-study/games/ng4/browser?tab=rules&group=ng4-boss-progression)及[符号簇摘要](/ai-study/games/ng4/browser?tab=source&file=ng4-clusters-bb-ds)），符号表清晰划分了主线第1章至第6章各关卡Boss调度节点（如`BG_1_1_Boss`–`BG_1_3_Boss`、含半友方交互节点`BG_2_3_Boss_HalfNPC`的多阶段节点至`BG_6_2_Boss_02`）与独立Boss挑战试炼任务（`BossChallengeMission*`），统一由`BossChallengeManager::update`与`BossChallengeJobSystem::update`调度，并配有专属断肢终结与二阶段演出钩子（`OBLITERATE_BOSS`、`OBLITERATE_BOSS_RYU`、`FINISH_ATK_BOSS`、`Boss_Finish_Filter_RYU`、`SETRTN_BOSS_2ND_MODE`）。
 

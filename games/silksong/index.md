@@ -96,7 +96,7 @@
       开启`PolygonCollider2D`/`BoxCollider2D`判定框：`canClashTink=true`触发金属拼刀；多段斩击置`damageDealt=0`并交由`hornet_multi_wounder`/`Multihitter`经`MULTI HIT CONNECT`与`PARRIED`结算。
 
       
-        [查看拼刀清单 →](/ai-study/games/silksong/browser?actor=memory_ant_queen&tab=moves)
+        [查看拼刀清单 →](/ai-study/games/silksong/browser)
       
 
     
@@ -111,20 +111,20 @@
 
 | 场景与官方译名 | 主体HP | 核心/全量FSM | 载入态数 | `tk2d`剪辑（事件剪辑） | 2D判定（伤害/传感） | `canClashTink`拼刀框 | 直达工作台 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 崇高圣母 灵丝（`cradle_03`） | 1204 | 10 / 99 | 362 | 55（18） | 16（13 / 3） | 10 | [流图](/ai-study/games/silksong/browser?actor=cradle_03&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=cradle_03&tab=moves) |
-| 失心蕾丝（`abyss_cocoon`） | 1800 | 10 / 61 | 351 | 73（31） | 19（14 / 5） | 8 | [流图](/ai-study/games/silksong/browser?actor=abyss_cocoon&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=abyss_cocoon&tab=moves) |
+| 崇高圣母 灵丝（`cradle_03`） | 1204 | 10 / 99 | 362 | 55（18） | 16（13 / 3） | 10 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
+| 失心蕾丝（`abyss_cocoon`） | 1800 | 10 / 61 | 351 | 73（31） | 19（14 / 5） | 8 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
 | 蕾丝二战（`song_tower_01`） | 800 | 14 / 30 | 354 | 63（23 / 46库） | 16（11 / 5） | 8 | [流图](/ai-study/games/silksong/browser?actor=song_tower_01&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=song_tower_01&tab=moves) |
 | 机枢舞者（`cog_dancers_boss`） | 300×2 | 12 / 115 | 614 | 18（8） | 7（6 / 1） | 4 | [并行](/ai-study/games/silksong/browser?actor=cog_dancers_boss&tab=parallel) · [招式](/ai-study/games/silksong/browser?actor=cog_dancers_boss&tab=moves) |
-| 三叶草舞者（`clover_10`） | 300×2 | 10 / 144 | 635 | 20（10） | 23（13 / 10） | 8 | [流图](/ai-study/games/silksong/browser?actor=clover_10&tab=flow) · [并行](/ai-study/games/silksong/browser?actor=clover_10&tab=parallel) |
-| 歌姬 卡梅丽塔（`memory_ant_queen`） | 1500 | 10 / 77 | 735 | 102（39） | 71（48 / 23） | 36 | [流图](/ai-study/games/silksong/browser?actor=memory_ant_queen&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=memory_ant_queen&tab=moves) |
-| 壳王 卡汗（`memory_coral_tower`） | 1650 | 14 / 614 | 945 | 49（19） | 167（131 / 36） | 19 | [流图](/ai-study/games/silksong/browser?actor=memory_coral_tower&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=memory_coral_tower&tab=moves) |
-| 守卫 赛斯（`shellwood_22`） | 1185 | 8 / 23 | 243 | 53（20） | 33（19 / 14） | 14 | [流图](/ai-study/games/silksong/browser?actor=shellwood_22&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=shellwood_22&tab=moves) |
-| 魅影（`organ_01`） | 650 | 10 / 54 | 325 | 76（22） | 37（28 / 9） | 4 | [流图](/ai-study/games/silksong/browser?actor=organ_01&tab=flow) · [招式](/ai-study/games/silksong/browser?actor=organ_01&tab=moves) |
-| 针师长（`peak_07`） | 910 | 10 / 27 | 283 | 51（23） | 37（17 / 20） | 2 | [流图](/ai-study/games/silksong/browser?actor=peak_07&tab=flow) · [距离](/ai-study/games/silksong/browser?actor=peak_07&tab=distance) |
-| 原初罪者（`slab_10b`） | 1300 | 10 / 49 | 258 | 37（16） | 16（12 / 4） | 5 | [流图](/ai-study/games/silksong/browser?actor=slab_10b&tab=flow) · [参数](/ai-study/games/silksong/browser?actor=slab_10b&tab=params) |
-| 末代裁决者（`coral_judge_arena`） | 720 | 10 / 50 | 327 | 59（14） | 41（14 / 27） | 0 | [流图](/ai-study/games/silksong/browser?actor=coral_judge_arena&tab=flow) · [距离](/ai-study/games/silksong/browser?actor=coral_judge_arena&tab=distance) |
+| 三叶草舞者（`clover_10`） | 300×2 | 10 / 144 | 635 | 20（10） | 23（13 / 10） | 8 | [流图](/ai-study/games/silksong/browser) · [并行](/ai-study/games/silksong/browser) |
+| 歌姬 卡梅丽塔（`memory_ant_queen`） | 1500 | 10 / 77 | 735 | 102（39） | 71（48 / 23） | 36 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
+| 壳王 卡汗（`memory_coral_tower`） | 1650 | 14 / 614 | 945 | 49（19） | 167（131 / 36） | 19 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
+| 守卫 赛斯（`shellwood_22`） | 1185 | 8 / 23 | 243 | 53（20） | 33（19 / 14） | 14 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
+| 魅影（`organ_01`） | 650 | 10 / 54 | 325 | 76（22） | 37（28 / 9） | 4 | [流图](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
+| 针师长（`peak_07`） | 910 | 10 / 27 | 283 | 51（23） | 37（17 / 20） | 2 | [流图](/ai-study/games/silksong/browser) · [距离](/ai-study/games/silksong/browser) |
+| 原初罪者（`slab_10b`） | 1300 | 10 / 49 | 258 | 37（16） | 16（12 / 4） | 5 | [流图](/ai-study/games/silksong/browser) · [参数](/ai-study/games/silksong/browser) |
+| 末代裁决者（`coral_judge_arena`） | 720 | 10 / 50 | 327 | 59（14） | 41（14 / 27） | 0 | [流图](/ai-study/games/silksong/browser) · [距离](/ai-study/games/silksong/browser) |
 | 黑寡妇（`belltown_shrine`） | 360 | 12 / 38 | 293 | 42（13） | 17（8 / 9） | 4 | [流图](/ai-study/games/silksong/browser?actor=belltown_shrine&tab=flow) · [参数](/ai-study/games/silksong/browser?actor=belltown_shrine&tab=params) |
-| 荒沼翼主（`greymoor_08_boss`） | 600 | 10 / 18 | 280 | 48（23） | 24（13 / 11） | 6 | [距离](/ai-study/games/silksong/browser?actor=greymoor_08_boss&tab=distance) · [招式](/ai-study/games/silksong/browser?actor=greymoor_08_boss&tab=moves) |
+| 荒沼翼主（`greymoor_08_boss`） | 600 | 10 / 18 | 280 | 48（23） | 24（13 / 11） | 6 | [距离](/ai-study/games/silksong/browser) · [招式](/ai-study/games/silksong/browser) |
 
   
     
@@ -133,15 +133,15 @@
     
 
     
-      [苔藓之母`120HP · 260态`](/ai-study/games/silksong/browser?actor=tut_03&tab=flow)
-      [双苔藓之母`350HP · 411态`](/ai-study/games/silksong/browser?actor=weave_03&tab=flow)
-      [钟道兽`150HP · 239态`](/ai-study/games/silksong/browser?actor=bone_05_boss&tab=flow)
-      [蕾丝（初战）`250HP · 185态`](/ai-study/games/silksong/browser?actor=bone_east_12&tab=flow)
-      [第四圣咏团`500HP · 70态`](/ai-study/games/silksong/browser?actor=bone_east_08_boss_golem&tab=flow)
-      [残暴的兽蝇`650HP · 170态`](/ai-study/games/silksong/browser?actor=bone_east_08_boss_beastfly&tab=flow)
-      [颅骨暴君`450HP · 123态`](/ai-study/games/silksong/browser?actor=bonetown_boss&tab=flow)
-      [碎裂者长姊`310HP · 285态`](/ai-study/games/silksong/browser?actor=shellwood_18&tab=flow)
-      [蚀阶断桥`105态 · 剧情/刃蛛`](/ai-study/games/silksong/browser?actor=coral_19&tab=flow)
+      [苔藓之母`120HP · 260态`](/ai-study/games/silksong/browser)
+      [双苔藓之母`350HP · 411态`](/ai-study/games/silksong/browser)
+      [钟道兽`150HP · 239态`](/ai-study/games/silksong/browser)
+      [蕾丝（初战）`250HP · 185态`](/ai-study/games/silksong/browser)
+      [第四圣咏团`500HP · 70态`](/ai-study/games/silksong/browser)
+      [残暴的兽蝇`650HP · 170态`](/ai-study/games/silksong/browser)
+      [颅骨暴君`450HP · 123态`](/ai-study/games/silksong/browser)
+      [碎裂者长姊`310HP · 285态`](/ai-study/games/silksong/browser)
+      [蚀阶断桥`105态 · 剧情/刃蛛`](/ai-study/games/silksong/browser)
     
 
   
@@ -153,14 +153,14 @@
     
 
     
-      [特罗比奥`950HP · 364态`](/ai-study/games/silksong/browser?actor=library_13&tab=flow)
-      [圣咏骑士`800HP · 185态`](/ai-study/games/silksong/browser?actor=hang_17b&tab=flow)
-      [高庭重哨兵`1150态 · 36拼刀`](/ai-study/games/silksong/browser?actor=hang_04_boss&tab=flow)
-      [圣堡群战`516态 · 20拼刀`](/ai-study/games/silksong/browser?actor=song_05&tab=flow)
-      [白愈厅指挥官`1000HP · 237态`](/ai-study/games/silksong/browser?actor=ward_02_boss&tab=flow)
-      [育母蝇`700HP · 760态`](/ai-study/games/silksong/browser?actor=slab_16b&tab=flow)
-      [炽焰之父`90HP · 434态`](/ai-study/games/silksong/browser?actor=wisp_02&tab=flow)
-      [灵丝之心记忆`48态`](/ai-study/games/silksong/browser?actor=memory_silk_heart_lacetower&tab=flow)
+      [特罗比奥`950HP · 364态`](/ai-study/games/silksong/browser)
+      [圣咏骑士`800HP · 185态`](/ai-study/games/silksong/browser)
+      [高庭重哨兵`1150态 · 36拼刀`](/ai-study/games/silksong/browser)
+      [圣堡群战`516态 · 20拼刀`](/ai-study/games/silksong/browser)
+      [白愈厅指挥官`1000HP · 237态`](/ai-study/games/silksong/browser)
+      [育母蝇`700HP · 760态`](/ai-study/games/silksong/browser)
+      [炽焰之父`90HP · 434态`](/ai-study/games/silksong/browser)
+      [灵丝之心记忆`48态`](/ai-study/games/silksong/browser)
     
 
   
@@ -172,17 +172,17 @@
     
 
     
-      [湾港海盗王`400HP · 1210态`](/ai-study/games/silksong/browser?actor=bay_01_boss&tab=flow)
-      [巨翼海鸥王`1000HP · 811态`](/ai-study/games/silksong/browser?actor=bay_island_pillars&tab=flow)
-      [湾岛地底巨兽`950HP · 138态`](/ai-study/games/silksong/browser?actor=bay_island_basement_boss&tab=flow)
-      [巨型螺钻王`820HP · 311态`](/ai-study/games/silksong/browser?actor=coral_27&tab=flow)
-      [双子螺钻`400HP · 308态`](/ai-study/games/silksong/browser?actor=coral_11&tab=flow)
-      [灰珊瑚武士`900HP · 19拼刀`](/ai-study/games/silksong/browser?actor=coral_39&tab=flow)
-      [沼泽萨满（格罗尔）`650HP · 914态`](/ai-study/games/silksong/browser?actor=shadow_18&tab=flow)
-      [鸦庭审判长`1300HP · 999态`](/ai-study/games/silksong/browser?actor=room_crowcourt_02&tab=flow)
-      [船坞斩卫`720HP · 288态`](/ai-study/games/silksong/browser?actor=dock_09&tab=flow)
-      [落魄主厨 卢戈利`600HP · 259态`](/ai-study/games/silksong/browser?actor=dust_chef&tab=flow)
-      [钟道巨蜈蚣`10000HP · 157态`](/ai-study/games/silksong/browser?actor=bellway_centipede_arena&tab=flow)
+      [湾港海盗王`400HP · 1210态`](/ai-study/games/silksong/browser)
+      [巨翼海鸥王`1000HP · 811态`](/ai-study/games/silksong/browser)
+      [湾岛地底巨兽`950HP · 138态`](/ai-study/games/silksong/browser)
+      [巨型螺钻王`820HP · 311态`](/ai-study/games/silksong/browser)
+      [双子螺钻`400HP · 308态`](/ai-study/games/silksong/browser)
+      [灰珊瑚武士`900HP · 19拼刀`](/ai-study/games/silksong/browser)
+      [沼泽萨满（格罗尔）`650HP · 914态`](/ai-study/games/silksong/browser)
+      [鸦庭审判长`1300HP · 999态`](/ai-study/games/silksong/browser)
+      [船坞斩卫`720HP · 288态`](/ai-study/games/silksong/browser)
+      [落魄主厨 卢戈利`600HP · 259态`](/ai-study/games/silksong/browser)
+      [钟道巨蜈蚣`10000HP · 157态`](/ai-study/games/silksong/browser)
     
 
   
@@ -193,7 +193,7 @@
 
 ### 案例一：蕾丝二战（`song_tower_01` · `Lace Boss2 New`）
 
-摇篮高塔的蕾丝二战是展示《丝之歌》高速剑斗AI与拼刀机制的绝佳主样本（点击直达[蕾丝二战流图](/ai-study/games/silksong/browser?actor=song_tower_01&tab=flow) / [招式与拼刀判定](/ai-study/games/silksong/browser?actor=song_tower_01&tab=moves) / [距离与传感框](/ai-study/games/silksong/browser?actor=song_tower_01&tab=distance)）；同一条角色演进链还可以在工作台横向对照深坞初战[蕾丝（初战，`bone_east_12` · 132态）](/ai-study/games/silksong/browser?actor=bone_east_12&tab=flow)与深渊茧室的隐藏终局战[失心蕾丝（`abyss_cocoon` · 1800 HP · 206态主控）](/ai-study/games/silksong/browser?actor=abyss_cocoon&tab=flow)：
+摇篮高塔的蕾丝二战是展示《丝之歌》高速剑斗AI与拼刀机制的绝佳主样本（点击直达[蕾丝二战流图](/ai-study/games/silksong/browser?actor=song_tower_01&tab=flow) / [招式与拼刀判定](/ai-study/games/silksong/browser?actor=song_tower_01&tab=moves) / [距离与传感框](/ai-study/games/silksong/browser?actor=song_tower_01&tab=distance)）；同一条角色演进链还可以在工作台横向对照深坞初战[蕾丝（初战，`bone_east_12` · 132态）](/ai-study/games/silksong/browser)与深渊茧室的隐藏终局战[失心蕾丝（`abyss_cocoon` · 1800 HP · 206态主控）](/ai-study/games/silksong/browser)：
 
 - 基础面板与缩放：`HealthManager.hp = 800`，受击无敌时间`invulnerableTime = 0.25s`，配置五档武器等级伤害乘区（`Level1Mult: 1.75`、`Level2Mult: 1.2`、`Level3Mult: 1.0`、`Level4Mult: 0.85`、`Level5Mult: 0.85`）。
 - 状态机规模：主控`Lace Boss2 New::Control`包含159个状态、236条局部转移、2条全局抢占（`FATAL DAMAGE → Death`、`STUN → Stun Constrain?`）、915个Action与140个变量；同物体并行挂载17态共享模板`Stun Control`、7态`Multicircle`与5态`Circle Slash Catch`，外加`Combo Slash 2::FSM`（`×2`）、`Charge Hit`、`Downstab Hit`、`Circle Slash Mutli`、`Combo Slash BodyCatcher`五组20态多段结算机与`MultiHit`、`MultiHit Air`、`hero damager`（`×2`）等6–7态`Multihitter`。
@@ -312,7 +312,7 @@
 
   
 
-看补充提取的判定与动画表同样有意思：`cog_dancers_boss`的6个`DamageHero`里，双舞者本体与`Dash Hit`、`Dash Hit Ground`、`Slash Hit`（宽达8.494×3.115的14顶点多边形）清一色造成2格伤害，且3个刀刃冲刺框加`hero damager`全部开启`canClashTink: true`；关键招式`Drop Slash`仅4帧 @ 18fps（0.222s），却在第`#1、#2、#3`帧连续埋下3个`tk2d`事件脉冲（可在[机枢舞者招式页](/ai-study/games/silksong/browser?actor=cog_dancers_boss&tab=moves)逐帧查看）。同源架构在翠庭[三叶草舞者（`clover_10`）](/ai-study/games/silksong/browser?actor=clover_10&tab=flow)中演进为298态`Dancer Control`总控配双134态舞者（8个可拼刀框）。
+看补充提取的判定与动画表同样有意思：`cog_dancers_boss`的6个`DamageHero`里，双舞者本体与`Dash Hit`、`Dash Hit Ground`、`Slash Hit`（宽达8.494×3.115的14顶点多边形）清一色造成2格伤害，且3个刀刃冲刺框加`hero damager`全部开启`canClashTink: true`；关键招式`Drop Slash`仅4帧 @ 18fps（0.222s），却在第`#1、#2、#3`帧连续埋下3个`tk2d`事件脉冲（可在[机枢舞者招式页](/ai-study/games/silksong/browser?actor=cog_dancers_boss&tab=moves)逐帧查看）。同源架构在翠庭[三叶草舞者（`clover_10`）](/ai-study/games/silksong/browser)中演进为298态`Dancer Control`总控配双134态舞者（8个可拼刀框）。
 
 ### 案例三：黑寡妇（`belltown_shrine` · `Widow` / `Spinner Boss`）
 
@@ -326,11 +326,11 @@
 
 补充完42场核心Boss战的全量`tk2d`与`hitboxes`后，除上述三例外的终局与区域样本把《丝之歌》AI体系的横向宽度展现得淋漓尽致：
 
-- 摇篮与记忆终局群像（`cradle_03`、`memory_ant_queen`与`memory_coral_tower`）：摇篮顶层的[崇高圣母灵丝（1204 HP）](/ai-study/games/silksong/browser?actor=cradle_03&tab=flow)采用与无上辐光呼应的多机并行拆解（73态`Attack Control` + 54态`Control` + 66态`Death Sequence`，配10个可拼刀框）；[歌姬卡梅丽塔（1500 HP）](/ai-study/games/silksong/browser?actor=memory_ant_queen&tab=flow)以146态主控驱动102段`tk2d`剪辑与36个可拼刀框；[壳王卡汗（1650 HP）](/ai-study/games/silksong/browser?actor=memory_coral_tower&tab=flow)场景原生高达614台FSM（去重后14台核心机、945态、41处随机态0盲区、167个2D判定框）。
-- 荒沼翼主与友军共斗（`greymoor_08_boss` · `Moorwing` + `Garmond Fighter`）：600 HP空战Boss`Vampire Gnat::Control`（98态，P2红线`0.65 × HP = 390 HP`）在`Range Check`里依次经`Escape Range`（64.982×37.423多边形）与三段距离传感切入`Close / Mid / Far Range`，并通过`activeBool = $P2`在近中距离解锁`RAGE`；其招牌`Wild Slash`仅6帧 @ 16fps（0.375s），却在第`#1–#5`帧连续每帧触发事件，并对应`WildSlash Hero Damager 1–5`与`Clasher`共6个可拼刀判定框。更惊人的是同场助战的友军`Garmond Fighter::Control`竟然有123态（168条转移、7个Global Events含`TINK`/`WATER`/`LOST TARGET`/`HEAVY ROAR`），状态规模反而超过Boss本体（直达[荒沼翼主距离与传感视图](/ai-study/games/silksong/browser?actor=greymoor_08_boss&tab=distance)）。
-- 残暴的兽蝇（`bone_east_08_boss_beastfly` · `Savage Beastfly`）：650 HP、86态主控，以`0.8 × HP`（520 HP）与`0.45 × HP`（292 HP）划出三阶段，利用`SendRandomEventV3ActiveBool`（开关`$Rematch`）在复战模式下切换选招权重，并受`$Enemy Remaining Max = 3`上限约束经`Summon Type`（`SINGLE / DOUBLE`）召唤41态`Bone Spitter`（30 HP，`×2`）；全场4个伤害框均为`canClashTink: false`（直达[兽蝇流图](/ai-study/games/silksong/browser?actor=bone_east_08_boss_beastfly&tab=flow)）。
-- 钟道兽（`bone_05_boss`）与颅骨暴君（`bonetown_boss`）：前期150 HP钟道兽仅37态（`P2 = 0.8 × HP`即120 HP、`Rage = 0.5 × HP`即75 HP），但场景内全部11个`DamageHero`（含本体与8组落钟/攻钟）统一设为2格重伤，并联结11份去重后的`thick_silk_vine`（`×11`）与40态战后`Silk Heart::Control`；450 HP颅骨暴君（67态`Skull King::Behaviour`）则在`CHARGE / JUMP / STOMP`三招循环外联动47份落石克隆机（`Bone_Boulder SK (32) ×40` + `Nml ×7`，直达[暴君流图](/ai-study/games/silksong/browser?actor=bonetown_boss&tab=flow)）。
-- 圣堡群战（`song_05` · 簧片战士与黑丝核心）：典型的高密群怪分层样本——64段`tk2dClips`（28段带事件，如`Whip` 8F @ 15fps连打`#1–#6`六帧事件）与80个2D碰撞体（39个伤害框 + 41个传感框，其中20个支持`canClashTink`拼刀），清晰呈现精英`Song Reed`（89态、`×5`、55 HP）、`Song Pilgrim 03::Attack`（84态、`×2`）、通用模板`pilgrim_behaviour`（60态）、多段判定`hornet_multi_wounder`（`×12`）与190 HP`Black_Thread_Core_Citadel`如何按分层模板同屏混跑（直达[圣堡群战招式表](/ai-study/games/silksong/browser?actor=song_05&tab=moves)）。
+- 摇篮与记忆终局群像（`cradle_03`、`memory_ant_queen`与`memory_coral_tower`）：摇篮顶层的[崇高圣母灵丝（1204 HP）](/ai-study/games/silksong/browser)采用与无上辐光呼应的多机并行拆解（73态`Attack Control` + 54态`Control` + 66态`Death Sequence`，配10个可拼刀框）；[歌姬卡梅丽塔（1500 HP）](/ai-study/games/silksong/browser)以146态主控驱动102段`tk2d`剪辑与36个可拼刀框；[壳王卡汗（1650 HP）](/ai-study/games/silksong/browser)场景原生高达614台FSM（去重后14台核心机、945态、41处随机态0盲区、167个2D判定框）。
+- 荒沼翼主与友军共斗（`greymoor_08_boss` · `Moorwing` + `Garmond Fighter`）：600 HP空战Boss`Vampire Gnat::Control`（98态，P2红线`0.65 × HP = 390 HP`）在`Range Check`里依次经`Escape Range`（64.982×37.423多边形）与三段距离传感切入`Close / Mid / Far Range`，并通过`activeBool = $P2`在近中距离解锁`RAGE`；其招牌`Wild Slash`仅6帧 @ 16fps（0.375s），却在第`#1–#5`帧连续每帧触发事件，并对应`WildSlash Hero Damager 1–5`与`Clasher`共6个可拼刀判定框。更惊人的是同场助战的友军`Garmond Fighter::Control`竟然有123态（168条转移、7个Global Events含`TINK`/`WATER`/`LOST TARGET`/`HEAVY ROAR`），状态规模反而超过Boss本体（直达[荒沼翼主距离与传感视图](/ai-study/games/silksong/browser)）。
+- 残暴的兽蝇（`bone_east_08_boss_beastfly` · `Savage Beastfly`）：650 HP、86态主控，以`0.8 × HP`（520 HP）与`0.45 × HP`（292 HP）划出三阶段，利用`SendRandomEventV3ActiveBool`（开关`$Rematch`）在复战模式下切换选招权重，并受`$Enemy Remaining Max = 3`上限约束经`Summon Type`（`SINGLE / DOUBLE`）召唤41态`Bone Spitter`（30 HP，`×2`）；全场4个伤害框均为`canClashTink: false`（直达[兽蝇流图](/ai-study/games/silksong/browser)）。
+- 钟道兽（`bone_05_boss`）与颅骨暴君（`bonetown_boss`）：前期150 HP钟道兽仅37态（`P2 = 0.8 × HP`即120 HP、`Rage = 0.5 × HP`即75 HP），但场景内全部11个`DamageHero`（含本体与8组落钟/攻钟）统一设为2格重伤，并联结11份去重后的`thick_silk_vine`（`×11`）与40态战后`Silk Heart::Control`；450 HP颅骨暴君（67态`Skull King::Behaviour`）则在`CHARGE / JUMP / STOMP`三招循环外联动47份落石克隆机（`Bone_Boulder SK (32) ×40` + `Nml ×7`，直达[暴君流图](/ai-study/games/silksong/browser)）。
+- 圣堡群战（`song_05` · 簧片战士与黑丝核心）：典型的高密群怪分层样本——64段`tk2dClips`（28段带事件，如`Whip` 8F @ 15fps连打`#1–#6`六帧事件）与80个2D碰撞体（39个伤害框 + 41个传感框，其中20个支持`canClashTink`拼刀），清晰呈现精英`Song Reed`（89态、`×5`、55 HP）、`Song Pilgrim 03::Attack`（84态、`×2`）、通用模板`pilgrim_behaviour`（60态）、多段判定`hornet_multi_wounder`（`×12`）与190 HP`Black_Thread_Core_Citadel`如何按分层模板同屏混跑（直达[圣堡群战招式表](/ai-study/games/silksong/browser)）。
 - 剧情演艺与记忆衔接（`coral_19` & `memory_silk_heart_lacetower`）：同一套PlayMaker底座在蚀阶断桥同时驱动22态`Lace NPC Blasted Bridge`过场与23态`Blade Spider`（25 HP，1个可拼刀`Blades`），并在蕾丝二战后经6台FSM（48态）承接灵丝之心记忆空间，使战斗AI与叙事演出无缝共用事件总线。
 
 ## 边界说明与诚实口径
